@@ -1,0 +1,195 @@
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: white;
+    color: #173b57;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+
+.cabecalho {
+    height: 80px;
+    padding: 0 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.cabecalho h2 {
+    font-size: 26px;
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 14px;
+}
+
+.menu a {
+    color: #176b87;
+    border: 1px solid #176b87;
+    border-radius: 6px;
+    padding: 12px 30px;
+}
+
+
+
+.container {
+    display: flex;
+    min-height: 920px;
+}
+
+
+
+.apresentacao {
+    width: 40%;
+    background-color: #173b57;
+    color: white;
+    padding: 80px 60px;
+}
+
+.subtitulo {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #b9d5e2;
+}
+
+.apresentacao h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    margin-top: 30px;
+    margin-bottom: 25px;
+}
+
+.apresentacao p {
+    font-size: 17px;
+    line-height: 28px;
+    color: #d5e5ef;
+}
+
+.beneficios {
+    border-top: 1px solid #526477;
+    margin-top: 40px;
+    padding-top: 30px;
+}
+
+.beneficios p {
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+.assinatura {
+    margin-top: 150px;
+    font-size: 13px;
+    color: #b9d5e2;
+}
+
+
+.cadastro {
+    width: 60%;
+    padding: 45px 80px;
+}
+
+.cadastro h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.descricao {
+    color: #526477;
+    font-size: 15px;
+    margin-bottom: 30px;
+}
+
+form h3 {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+    width: 100%;
+}
+
+.campo label {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.campo input {
+    width: 100%;
+    height: 44px;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background-color: #f5f7fa;
+    font-size: 14px;
+}
+
+.linha {
+    display: flex;
+    gap: 20px;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #e2e8f0;
+    margin: 12px 0 25px;
+}
+
+
+
+.termos {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #526477;
+    margin: 10px 0 25px;
+}
+
+
+.botao {
+    width: 100%;
+    height: 46px;
+    background-color: #176b87;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.botao:hover {
+    background-color: #12566d;
+}
+
+.voltar {
+    display: block;
+    text-align: center;
+    font-size: 13px;
+    color: #526477;
+    margin-top: 20px;
+}
+
+.voltar:hover {
+    color: #176b87;
+}
