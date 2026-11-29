@@ -54,3 +54,19 @@ CREATE TABLE IF NOT EXISTS usuarios (
     FOREIGN KEY (empresa_id) REFERENCES empresas(id),
     UNIQUE (empresa_id, cpf)
 );
+CREATE TABLE IF NOT EXISTS consultas (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    empresa_id INT NOT NULL,
+    paciente_id INT NOT NULL,
+    medico_id INT NOT NULL,
+    data_consulta DATE NOT NULL,
+    horario TIME NOT NULL,
+    tipo VARCHAR(50),
+    status VARCHAR(20) DEFAULT 'Agendada',
+    observacoes TEXT,
+    data_cadastro TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (empresa_id) REFERENCES empresas(id),
+    FOREIGN KEY (paciente_id) REFERENCES pacientes(id),
+    FOREIGN KEY (medico_id) REFERENCES usuarios(id)
+);

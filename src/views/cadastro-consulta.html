@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NEXO Saúde - Nova Consulta</title>
+
+    <link rel="stylesheet" href="/css/cadastro-consulta.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <h2>NEXO Saúde</h2>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="pacientes.html">Pacientes</a>
+            <a class="ativo" href="consultas.html">Consultas</a>
+            <a href="anamnese.html">Atendimentos</a>
+            <a href="usuarios.html">Usuários</a>
+            <a href="configuracoes.html">Configurações</a>
+        </nav>
+
+        <button class="botao-sair" id="botao-sair">
+            Sair do sistema
+        </button>
+
+    </aside>
+
+    <main class="conteudo">
+
+        <header>
+
+            <h1 id="titulo">Nova Consulta</h1>
+
+            <p id="descricao">
+                Preencha os dados para agendar uma consulta.
+            </p>
+
+        </header>
+
+        <form id="form-consulta">
+
+            <section class="cartao">
+
+                <h2>Dados do atendimento</h2>
+
+                <div class="linha">
+
+                    <div class="campo">
+
+                        <label for="paciente">Paciente</label>
+
+                        <select id="paciente" required>
+                            <option value="">Selecione o paciente</option>
+                        </select>
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label for="medico">Médico responsável</label>
+
+                        <select id="medico" required>
+                            <option value="">Selecione o médico</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="tipo">Tipo de consulta</label>
+
+                    <select id="tipo" required>
+                        <option value="">Selecione o tipo</option>
+                        <option value="Primeira consulta">Primeira consulta</option>
+                        <option value="Retorno">Retorno</option>
+                        <option value="Acompanhamento">Acompanhamento</option>
+                    </select>
+
+                </div>
+
+            </section>
+
+            <section class="cartao">
+
+                <h2>Agendamento</h2>
+
+                <div class="linha">
+
+                    <div class="campo">
+
+                        <label for="data">Data da consulta</label>
+
+                        <input type="date" id="data" required>
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label for="horario">Horário</label>
+
+                        <input type="time" id="horario" required>
+
+                    </div>
+
+                </div>
+
+                <div class="campo" id="campo-status" hidden>
+
+                    <label for="status">Status da consulta</label>
+
+                    <select id="status">
+                        <option value="Agendada">Agendada</option>
+                        <option value="Confirmada">Confirmada</option>
+                        <option value="Realizada">Realizada</option>
+                        <option value="Cancelada">Cancelada</option>
+                    </select>
+
+                </div>
+
+            </section>
+
+            <section class="cartao">
+
+                <h2>Observações</h2>
+
+                <div class="campo">
+
+                    <label for="observacoes">
+                        Informações adicionais
+                    </label>
+
+                    <textarea id="observacoes"
+                        placeholder="Digite as observações da consulta..."></textarea>
+
+                </div>
+
+            </section>
+
+            <div class="botoes">
+
+                <a class="cancelar" href="consultas.html">
+                    Cancelar
+                </a>
+
+                <button class="cadastrar" id="cadastrar" type="submit">
+                    Agendar consulta
+                </button>
+
+            </div>
+
+        </form>
+
+    </main>
+
+    <script src="/js/cadastro-consulta.js"></script>
+    <script src="/js/logout.js"></script>
+
+</body>
+
+</html>

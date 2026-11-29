@@ -28,6 +28,7 @@ const telas = {
     '/pacientes.html': 'pacientes.html',
     '/cadastro-paciente.html': 'cadastro-paciente.html',
     '/consultas.html': 'consultas.html',
+    '/cadastro-consulta.html': 'cadastro-consulta.html',
     '/anamnese.html': 'anamnese.html',
     '/usuarios.html': 'usuarios.html',
     '/cadastro-usuario.html': 'cadastro-usuario.html',
