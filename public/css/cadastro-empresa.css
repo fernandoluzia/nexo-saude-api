@@ -1,5 +1,3 @@
-
-
 * {
     margin: 0;
     padding: 0;
@@ -16,7 +14,7 @@ a {
     text-decoration: none;
 }
 
-
+/* Cabecalho */
 
 .cabecalho {
     height: 80px;
@@ -45,14 +43,14 @@ a {
     padding: 12px 30px;
 }
 
-
+/* Conteudo */
 
 .container {
     display: flex;
-    min-height: 920px;
+    min-height: calc(100vh - 80px);
 }
 
-
+/* Lado esquerdo */
 
 .apresentacao {
     width: 40%;
@@ -97,6 +95,7 @@ a {
     color: #b9d5e2;
 }
 
+/* Lado direito */
 
 .cadastro {
     width: 60%;
@@ -119,7 +118,7 @@ form h3 {
     margin-bottom: 20px;
 }
 
-
+/* Formulario */
 
 .campo {
     display: flex;
@@ -154,8 +153,6 @@ hr {
     margin: 12px 0 25px;
 }
 
-
-
 .termos {
     display: flex;
     align-items: center;
@@ -165,6 +162,7 @@ hr {
     margin: 10px 0 25px;
 }
 
+/* Botoes */
 
 .botao {
     width: 100%;

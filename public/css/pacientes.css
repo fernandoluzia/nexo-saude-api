@@ -213,3 +213,18 @@ td {
     color: white;
 }
 
+.botao-excluir {
+    background-color: #fce8e8;
+    color: #b91c1c;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 12px;
+    margin-left: 8px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.botao-excluir:hover {
+    background-color: #f5cccc;
+}

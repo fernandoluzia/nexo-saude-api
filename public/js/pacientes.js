@@ -7,7 +7,7 @@ const filtroConvenio = document.getElementById('filtro-convenio');
 
 let listaPacientes = [];
 
-// Buscar pacientes na API
+// Buscar pacientes
 async function carregarPacientes() {
 
     try {
@@ -25,7 +25,6 @@ async function carregarPacientes() {
     } catch (erro) {
 
         console.error(erro);
-
         total.textContent = 'Erro ao carregar pacientes';
 
     }
@@ -65,7 +64,7 @@ function filtrarPacientes() {
     exibirPacientes(pacientesFiltrados);
 }
 
-// Preencher a tabela
+// Preencher tabela
 function exibirPacientes(pacientes) {
 
     tabela.innerHTML = '';
@@ -87,26 +86,34 @@ function exibirPacientes(pacientes) {
         dados.forEach(dado => {
 
             const coluna = document.createElement('td');
-
             coluna.textContent = dado;
-
             linha.appendChild(coluna);
 
         });
 
-        // Botão de editar
         const colunaAcoes = document.createElement('td');
 
+        // Botao editar
         const editar = document.createElement('a');
 
         editar.textContent = 'Editar';
         editar.className = 'botao-editar';
         editar.href = 'cadastro-paciente.html?id=' + paciente.id;
 
+        // Botao excluir
+        const excluir = document.createElement('button');
+
+        excluir.textContent = 'Excluir';
+        excluir.className = 'botao-excluir';
+
+        excluir.addEventListener('click', function () {
+            excluirPaciente(paciente.id);
+        });
+
         colunaAcoes.appendChild(editar);
+        colunaAcoes.appendChild(excluir);
 
         linha.appendChild(colunaAcoes);
-
         tabela.appendChild(linha);
 
     });
@@ -129,12 +136,38 @@ function exibirPacientes(pacientes) {
     }
 }
 
+// Excluir paciente
+async function excluirPaciente(id) {
+
+    const confirmar = confirm('Deseja realmente excluir este paciente?');
+
+    if (!confirmar) return;
+
+    try {
+
+        const resposta = await fetch('/pacientes/' + id, {
+            method: 'DELETE'
+        });
+
+        const resultado = await resposta.json();
+
+        alert(resultado.mensagem);
+
+        if (resposta.ok) {
+            carregarPacientes();
+        }
+
+    } catch (erro) {
+
+        alert('Erro ao excluir paciente');
+
+    }
+}
+
 // Formatar data
 function formatarData(data) {
 
-    if (!data) {
-        return '-';
-    }
+    if (!data) return '-';
 
     return new Date(data).toLocaleDateString('pt-BR');
 }
@@ -142,9 +175,7 @@ function formatarData(data) {
 // Formatar CPF
 function formatarCPF(cpf) {
 
-    if (!cpf) {
-        return '-';
-    }
+    if (!cpf) return '-';
 
     return cpf.replace(
         /^(\d{3})(\d{3})(\d{3})(\d{2})$/,

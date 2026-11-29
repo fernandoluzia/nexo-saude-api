@@ -11,7 +11,6 @@
 
 <body>
 
-
     <aside class="sidebar">
 
         <h2>NEXO Saúde</h2>
@@ -22,8 +21,12 @@
             <a href="consultas.html">Consultas</a>
             <a href="anamnese.html">Atendimentos</a>
             <a class="ativo" href="usuarios.html">Usuários</a>
-            <a href="./configuracoes.html">Configurações</a>
+            <a href="configuracoes.html">Configurações</a>
         </nav>
+
+        <button class="botao-sair" id="botao-sair">
+            Sair do sistema
+        </button>
 
     </aside>
 
@@ -36,7 +39,7 @@
                 <p>Gerencie os usuários e níveis de acesso ao sistema.</p>
             </div>
 
-            <button class="novo-usuario">
+            <button class="novo-usuario" id="novo-usuario">
                 + Novo usuário
             </button>
 
@@ -44,135 +47,27 @@
 
         <section class="filtros">
 
-            <input class="pesquisa" type="search"
+            <input class="pesquisa" id="pesquisa" type="search"
                 placeholder="Buscar profissional...">
 
-            <select class="filtro-cargo">
-                <option>Todos os cargos</option>
-                <option>Médico</option>
-                <option>Recepcionista</option>
-                <option>Administrador</option>
+            <select class="filtro-cargo" id="filtro-cargo">
+                <option value="">Todos os cargos</option>
+                <option value="Médico">Médico</option>
+                <option value="Recepcionista">Recepcionista</option>
+                <option value="Administrador">Administrador</option>
             </select>
 
         </section>
 
-  
-        <section class="equipe">
-
-          
-            <article class="card-usuario">
-
-                <img class="foto-perfil"
-                    src="/assets/foto1.jpg"
-                    alt="Foto do Dr. Rafael Silva">
-
-                <h2>Dr. Rafael Silva</h2>
-
-                <p class="cargo">Cardiologista</p>
-
-                <span class="status-ativo">
-                    ● Ativo
-                </span>
-
-                <hr class="divisoria">
-
-                <div class="informacoes">
-
-                    <div class="informacao">
-                        <span>Nível de acesso</span>
-                        <strong>Médico</strong>
-                    </div>
-
-                    <div class="informacao">
-                        <span>Departamento</span>
-                        <strong>Cardiologia</strong>
-                    </div>
-
-                </div>
-
-                <button class="gerenciar">
-                    Gerenciar usuário
-                </button>
-
-            </article>
-
-            <article class="card-usuario">
-
-                <img class="foto-perfil"
-                    src="/assets/foto2.png"
-                    alt="Foto de Mariana Costa">
-
-                <h2>Mariana Costa</h2>
-
-                <p class="cargo">Recepcionista</p>
-
-                <span class="status-ativo">
-                    ● Ativo
-                </span>
-
-                <hr class="divisoria">
-
-     
-                <div class="informacoes">
-
-                    <div class="informacao">
-                        <span>Nível de acesso</span>
-                        <strong>Recepção</strong>
-                    </div>
-
-                    <div class="informacao">
-                        <span>Departamento</span>
-                        <strong>Atendimento</strong>
-                    </div>
-
-                </div>
-
-                <button class="gerenciar">
-                    Gerenciar usuário
-                </button>
-
-            </article>
-
-            <article class="card-usuario">
-
-                <img class="foto-perfil"
-                    src="/assets/foto3.png"
-                    alt="Foto de Pedro Almeida">
-
-                <h2>Pedro Almeida</h2>
-
-                <p class="cargo">Administrador</p>
-
-                <span class="status-ativo">
-                    ● Ativo
-                </span>
-
-                <hr class="divisoria">
-
-           
-                <div class="informacoes">
-
-                    <div class="informacao">
-                        <span>Nível de acesso</span>
-                        <strong>Administrador</strong>
-                    </div>
-
-                    <div class="informacao">
-                        <span>Departamento</span>
-                        <strong>TI / Gestão</strong>
-                    </div>
-
-                </div>
-
-                <button class="gerenciar">
-                    Gerenciar usuário
-                </button>
-
-            </article>
+        <!-- Lista de usuarios -->
+        <section class="equipe" id="equipe">
 
         </section>
 
     </main>
+
+    <script src="/js/usuarios.js"></script>
+    <script src="/js/logout.js"></script>
 
 </body>
 
