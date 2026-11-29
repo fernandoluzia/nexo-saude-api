@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXO Saúde - Cadastro de Usuário</title>
+
+    <link rel="stylesheet" href="/css/cadastro-usuario.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <h2>NEXO Saúde</h2>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="pacientes.html">Pacientes</a>
+            <a href="consultas.html">Consultas</a>
+            <a href="anamnese.html">Atendimentos</a>
+            <a class="ativo" href="usuarios.html">Usuários</a>
+            <a href="configuracoes.html">Configurações</a>
+        </nav>
+
+        <button class="botao-sair" id="botao-sair">
+            Sair do sistema
+        </button>
+
+    </aside>
+
+    <main class="conteudo-principal">
+
+        <header class="cabecalho">
+
+            <h1 id="titulo">Cadastro de Usuário</h1>
+            <p id="descricao">Cadastre um novo profissional na equipe.</p>
+
+        </header>
+
+        <form id="form-usuario">
+
+            <section class="card">
+
+                <h2>Dados do profissional</h2>
+
+                <div class="campo">
+                    <label for="nome">Nome completo</label>
+                    <input type="text" id="nome" name="nome"
+                        placeholder="Digite o nome completo"
+                        maxlength="150" required>
+                </div>
+
+                <div class="linha">
+
+                    <div class="campo">
+                        <label for="cpf">CPF</label>
+                        <input type="text" id="cpf" name="cpf"
+                            placeholder="000.000.000-00"
+                            maxlength="14" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" name="email"
+                            placeholder="Digite o e-mail"
+                            maxlength="150" required>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="card">
+
+                <h2>Permissões de acesso</h2>
+
+                <div class="linha">
+
+                    <div class="campo">
+
+                        <label for="perfil">Perfil de acesso</label>
+
+                        <select id="perfil" name="perfil" required>
+                            <option value="">Selecione o perfil</option>
+                            <option value="Administrador">Administrador</option>
+                            <option value="Médico">Médico</option>
+                            <option value="Recepcionista">Recepcionista</option>
+                        </select>
+
+                    </div>
+
+                    <div class="campo" id="campo-status" hidden>
+
+                        <label for="status">Status</label>
+
+                        <select id="status" name="status">
+                            <option value="Ativo">Ativo</option>
+                            <option value="Inativo">Inativo</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="card" id="dados-senha">
+
+                <h2>Senha de acesso</h2>
+
+                <div class="linha">
+
+                    <div class="campo">
+                        <label for="senha">Senha</label>
+                        <input type="password" id="senha" name="senha"
+                            placeholder="Mínimo de 8 caracteres"
+                            minlength="8" maxlength="128" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="confirmar-senha">Confirmar senha</label>
+                        <input type="password" id="confirmar-senha"
+                            placeholder="Repita a senha"
+                            minlength="8" maxlength="128" required>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <div class="botoes">
+
+                <a class="cancelar" href="usuarios.html">
+                    Cancelar
+                </a>
+
+                <button type="submit" class="cadastrar" id="cadastrar">
+                    Cadastrar usuário
+                </button>
+
+            </div>
+
+        </form>
+
+    </main>
+
+    <script src="/js/cadastro-usuario.js"></script>
+    <script src="/js/logout.js"></script>
+
+</body>
+
+</html>
+
+
+
+

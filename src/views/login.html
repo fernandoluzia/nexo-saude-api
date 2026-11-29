@@ -1,5 +1,4 @@
-﻿
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
@@ -21,17 +20,23 @@
 
         <p>Entre com seus dados para acessar o sistema.</p>
 
-        <label for="email">E-mail</label>
-        <input type="email" id="email" placeholder="Digite seu e-mail">
+        <form id="form-login" method="post" action="/login">
 
-        <label for="senha">Senha</label>
-        <input type="password" id="senha" placeholder="Digite sua senha">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" placeholder="Digite seu e-mail" required>
 
-        <a href="#">Esqueceu sua senha?</a>
+            <label for="senha">Senha</label>
+            <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
 
-        <a href="dashboard.html" class="botao-entrar">Entrar</a>
+            <a href="#">Esqueceu sua senha?</a>
+
+            <button type="submit" class="botao-entrar">Entrar</button>
+
+        </form>
 
     </div>
+
+    <script src="/js/login.js"></script>
 
 </body>
 </html>

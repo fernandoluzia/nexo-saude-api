@@ -349,3 +349,19 @@ td {
 .agendado {
     color: #176B87;
 }
+
+.botao-sair {
+    width: 100%;
+    padding: 12px;
+    margin-top: 30px;
+    background-color: transparent;
+    color: white;
+    border: 1px solid white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.botao-sair:hover {
+    background-color: #28516e;
+}

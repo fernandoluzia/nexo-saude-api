@@ -1,194 +1,137 @@
 const db = require('../config/database');
 
+// Enviar resposta
+function responder(resposta, status, dados) {
+    resposta.writeHead(status, {
+        'Content-Type': 'application/json; charset=utf-8'
+    });
+
+    resposta.end(JSON.stringify(dados));
+}
+
 async function rotasPacientes(requisicao, resposta) {
 
     const metodo = requisicao.method;
     const rota = requisicao.url.split('?')[0];
 
-    const jsonHeader = {
-        'Content-Type': 'application/json; charset=utf-8'
-    };
+    if (rota !== '/pacientes' && !rota.startsWith('/pacientes/')) {
+        return false;
+    }
 
-    // GET - Listar pacientes
-    if (metodo === 'GET' && rota === '/pacientes') {
-
-        const [linhas] = await db.query(
-            'SELECT * FROM pacientes ORDER BY nome'
-        );
-
-        resposta.writeHead(200, jsonHeader);
-        resposta.end(JSON.stringify(linhas));
-
+    if (!requisicao.usuario) {
+        responder(resposta, 401, { mensagem: 'Acesso não autorizado' });
         return true;
     }
 
-    // GET - Buscar paciente pelo ID
-    if (metodo === 'GET' && /^\/pacientes\/\d+$/.test(rota)) {
+    const empresaId = requisicao.usuario.empresa_id;
+    const perfil = requisicao.usuario.perfil;
+    const id = Number(rota.split('/')[2]);
 
-        const id = Number(rota.split('/')[2]);
+    try {
 
-        const [linhas] = await db.query(
-            'SELECT * FROM pacientes WHERE id = ?',
-            [id]
-        );
+        // Listar pacientes
+        if (metodo === 'GET' && rota === '/pacientes') {
 
-        if (linhas.length === 0) {
-
-            resposta.writeHead(404, jsonHeader);
-            resposta.end(JSON.stringify({
-                mensagem: 'Paciente não encontrado'
-            }));
-
-            return true;
-        }
-
-        resposta.writeHead(200, jsonHeader);
-        resposta.end(JSON.stringify(linhas[0]));
-
-        return true;
-    }
-
-    // POST - Cadastrar paciente
-    if (metodo === 'POST' && rota === '/pacientes') {
-
-        const dados = await receberDados(requisicao);
-
-        if (!validarPaciente(dados)) {
-
-            resposta.writeHead(400, jsonHeader);
-            resposta.end(JSON.stringify({
-                mensagem: 'Informe dados válidos do paciente'
-            }));
-
-            return true;
-        }
-
-        const paciente = prepararPaciente(dados);
-
-        try {
-
-            const [resultado] = await db.query(
-                `INSERT INTO pacientes
-                (nome, telefone, servico, cpf, convenio,
-                status, data_nascimento, email, endereco,
-                sexo, cep, rua, numero, complemento,
-                bairro, cidade, estado, nome_emergencia,
-                parentesco, telefone_emergencia)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
-                        ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-                Object.values(paciente)
+            const [pacientes] = await db.query(
+                'SELECT * FROM pacientes WHERE empresa_id = ? ORDER BY nome',
+                [empresaId]
             );
 
-            resposta.writeHead(201, jsonHeader);
-            resposta.end(JSON.stringify({
-                id: resultado.insertId,
-                mensagem: 'Paciente cadastrado com sucesso'
-            }));
+            responder(resposta, 200, pacientes);
+            return true;
+        }
 
-        } catch (erro) {
+        // Buscar paciente
+        if (metodo === 'GET' && id > 0) {
 
-            if (erro.code === 'ER_DUP_ENTRY') {
+            const [pacientes] = await db.query(
+                'SELECT * FROM pacientes WHERE id = ? AND empresa_id = ?',
+                [id, empresaId]
+            );
 
-                resposta.writeHead(409, jsonHeader);
-                resposta.end(JSON.stringify({
-                    mensagem: 'CPF já cadastrado'
-                }));
+            if (pacientes.length === 0) {
+                responder(resposta, 404, { mensagem: 'Paciente não encontrado' });
+            } else {
+                responder(resposta, 200, pacientes[0]);
+            }
 
+            return true;
+        }
+
+        // Cadastrar e atualizar
+        if ((metodo === 'POST' && rota === '/pacientes') ||
+            (metodo === 'PUT' && id > 0)) {
+
+            const dados = await receberDados(requisicao);
+
+            if (!validarPaciente(dados)) {
+                responder(resposta, 400, { mensagem: 'Informe dados válidos' });
                 return true;
             }
 
-            throw erro;
-        }
+            const paciente = prepararPaciente(dados);
 
-        return true;
-    }
+            if (metodo === 'POST') {
 
-    // PUT - Atualizar paciente
-    if (metodo === 'PUT' && /^\/pacientes\/\d+$/.test(rota)) {
+                paciente.empresa_id = empresaId;
 
-        const id = Number(rota.split('/')[2]);
-        const dados = await receberDados(requisicao);
+                const [resultado] = await db.query(
+                    'INSERT INTO pacientes SET ?',
+                    [paciente]
+                );
 
-        if (!validarPaciente(dados)) {
+                responder(resposta, 201, {
+                    id: resultado.insertId,
+                    mensagem: 'Paciente cadastrado com sucesso'
+                });
 
-            resposta.writeHead(400, jsonHeader);
-            resposta.end(JSON.stringify({
-                mensagem: 'Informe dados válidos do paciente'
-            }));
+            } else {
+
+                const [resultado] = await db.query(
+                    'UPDATE pacientes SET ? WHERE id = ? AND empresa_id = ?',
+                    [paciente, id, empresaId]
+                );
+
+                if (resultado.affectedRows === 0) {
+                    responder(resposta, 404, { mensagem: 'Paciente não encontrado' });
+                } else {
+                    responder(resposta, 200, { mensagem: 'Paciente atualizado com sucesso' });
+                }
+            }
 
             return true;
         }
 
-        const paciente = prepararPaciente(dados);
+        // Excluir paciente
+        if (metodo === 'DELETE' && id > 0) {
 
-        try {
+            if (perfil !== 'Administrador') {
+                responder(resposta, 403, { mensagem: 'Exclusão não autorizada' });
+                return true;
+            }
 
             const [resultado] = await db.query(
-                `UPDATE pacientes SET
-                nome = ?,
-                telefone = ?,
-                servico = ?,
-                cpf = ?,
-                convenio = ?,
-                status = ?,
-                data_nascimento = ?,
-                email = ?,
-                endereco = ?,
-                sexo = ?,
-                cep = ?,
-                rua = ?,
-                numero = ?,
-                complemento = ?,
-                bairro = ?,
-                cidade = ?,
-                estado = ?,
-                nome_emergencia = ?,
-                parentesco = ?,
-                telefone_emergencia = ?
-                WHERE id = ?`,
-                [...Object.values(paciente), id]
+                'DELETE FROM pacientes WHERE id = ? AND empresa_id = ?',
+                [id, empresaId]
             );
 
             if (resultado.affectedRows === 0) {
-
-                resposta.writeHead(404, jsonHeader);
-                resposta.end(JSON.stringify({
-                    mensagem: 'Paciente não encontrado'
-                }));
-
-                return true;
+                responder(resposta, 404, { mensagem: 'Paciente não encontrado' });
+            } else {
+                responder(resposta, 200, { mensagem: 'Paciente excluído com sucesso' });
             }
 
-            resposta.writeHead(200, jsonHeader);
-            resposta.end(JSON.stringify({
-                mensagem: 'Paciente atualizado com sucesso'
-            }));
-
-        } catch (erro) {
-
-            if (erro.code === 'ER_DUP_ENTRY') {
-
-                resposta.writeHead(409, jsonHeader);
-                resposta.end(JSON.stringify({
-                    mensagem: 'CPF já cadastrado'
-                }));
-
-                return true;
-            }
-
-            throw erro;
+            return true;
         }
 
-        return true;
-    }
+    } catch (erro) {
 
-    // DELETE - Bloqueado até criar as permissões
-    if (metodo === 'DELETE' && /^\/pacientes\/\d+$/.test(rota)) {
-
-        resposta.writeHead(403, jsonHeader);
-        resposta.end(JSON.stringify({
-            mensagem: 'Exclusão não autorizada'
-        }));
+        if (erro.code === 'ER_DUP_ENTRY') {
+            responder(resposta, 409, { mensagem: 'CPF já cadastrado' });
+        } else {
+            console.error(erro);
+            responder(resposta, 500, { mensagem: 'Erro no servidor' });
+        }
 
         return true;
     }
@@ -196,13 +139,17 @@ async function rotasPacientes(requisicao, resposta) {
     return false;
 }
 
-// Receber dados do frontend
+// Receber dados
 async function receberDados(requisicao) {
 
     let corpo = '';
 
     for await (const parte of requisicao) {
         corpo += parte;
+
+        if (corpo.length > 20000) {
+            return null;
+        }
     }
 
     try {
@@ -212,17 +159,16 @@ async function receberDados(requisicao) {
     }
 }
 
-// Validar os dados
+// Validar dados
 function validarPaciente(dados) {
 
     if (!dados ||
         typeof dados.nome !== 'string' ||
-        dados.nome.trim() === '' ||
+        !dados.nome.trim() ||
         dados.nome.trim().length > 150 ||
         typeof dados.telefone !== 'string' ||
-        dados.telefone.trim() === '' ||
+        !dados.telefone.trim() ||
         dados.telefone.trim().length > 20) {
-
         return false;
     }
 
@@ -247,36 +193,29 @@ function validarPaciente(dados) {
     };
 
     for (const campo in campos) {
-
         if (dados[campo] != null &&
             (typeof dados[campo] !== 'string' ||
             dados[campo].trim().length > campos[campo])) {
-
             return false;
         }
     }
 
-    if (dados.status &&
-        !['Ativo', 'Inativo'].includes(dados.status)) {
-
+    if (dados.status && !['Ativo', 'Inativo'].includes(dados.status)) {
         return false;
     }
 
     if (dados.cpf &&
         !/^\d{11}$|^\d{3}\.\d{3}\.\d{3}-\d{2}$/.test(dados.cpf.trim())) {
-
         return false;
     }
 
     if (dados.data_nascimento) {
-
         const data = dados.data_nascimento;
         const dataValida = new Date(data + 'T00:00:00Z');
 
         if (!/^\d{4}-\d{2}-\d{2}$/.test(data) ||
             isNaN(dataValida.getTime()) ||
             dataValida.toISOString().slice(0, 10) !== data) {
-
             return false;
         }
     }
@@ -284,7 +223,7 @@ function validarPaciente(dados) {
     return true;
 }
 
-// Organizar os dados
+// Organizar dados
 function prepararPaciente(dados) {
 
     return {

@@ -30,10 +30,12 @@ const telas = {
     '/consultas.html': 'consultas.html',
     '/anamnese.html': 'anamnese.html',
     '/usuarios.html': 'usuarios.html',
-    '/configuracoes.html': 'configuracoes.html'
+    '/cadastro-usuario.html': 'cadastro-usuario.html',
+    '/configuracoes.html': 'configuracoes.html',
+    '/cadastro-empresa.html': 'cadastro-empresa.html'
 };
 
-// Carrega os arquivos
+// Carregar arquivos
 async function servirArquivos(requisicao, resposta) {
 
     if (requisicao.method !== 'GET') {
@@ -41,10 +43,8 @@ async function servirArquivos(requisicao, resposta) {
     }
 
     const rota = requisicao.url.split('?')[0];
-
     let arquivo;
 
-    // Carrega as telas
     if (Object.hasOwn(telas, rota)) {
 
         arquivo = path.join(pastaViews, telas[rota]);
@@ -58,7 +58,7 @@ async function servirArquivos(requisicao, resposta) {
 
         arquivo = path.resolve(pastaPublic, '.' + rota);
 
-        // Protege as pastas do projeto
+        // Proteger as pastas
         if (!arquivo.startsWith(pastaPublic + path.sep)) {
             return false;
         }
@@ -72,11 +72,10 @@ async function servirArquivos(requisicao, resposta) {
         const conteudo = await fs.readFile(arquivo);
         const extensao = path.extname(arquivo).toLowerCase();
 
-        // Reprodução dos vídeos
+        // Carregar videos
         if (extensao === '.mp4' && requisicao.headers.range) {
 
             const tamanho = conteudo.length;
-
             const partes = /^bytes=(\d*)-(\d*)$/.exec(
                 requisicao.headers.range
             );
@@ -127,7 +126,7 @@ async function servirArquivos(requisicao, resposta) {
             return true;
         }
 
-        // Carrega os outros arquivos
+        // Carregar outros arquivos
         const cabecalhos = {
             'Content-Type': tiposArquivo[extensao] ||
                 'application/octet-stream',

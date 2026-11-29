@@ -1,19 +1,15 @@
-﻿
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NEXO Saúde - Dashboard</title>
-
-   
-   <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
 </head>
 
 <body>
 
-   
     <aside class="sidebar">
 
         <h2>NEXO Saúde</h2>
@@ -21,24 +17,26 @@
         <nav>
             <a class="ativo" href="dashboard.html">Dashboard</a>
             <a href="pacientes.html">Pacientes</a>
-            <a href="./consultas.html">Consultas</a>
+            <a href="consultas.html">Consultas</a>
             <a href="anamnese.html">Atendimentos</a>
-            <a href="./usuarios.html">Usuários</a>
-            <a href="./configuracoes.html">Configurações</a>
+            <a href="usuarios.html">Usuários</a>
+            <a href="configuracoes.html">Configurações</a>
         </nav>
 
-       
         <div class="atalhos">
             <h3>Atalhos Rápidos</h3>
 
-            <a href="#">Novo Paciente</a>
-            <a href="#">Agendar Consulta</a>
-            <a class="destaque" href="#">Iniciar Atendimento</a>
+            <a href="cadastro-paciente.html">Novo Paciente</a>
+            <a href="consultas.html">Agendar Consulta</a>
+            <a class="destaque" href="anamnese.html">Iniciar Atendimento</a>
             <a href="#">Emitir Atestado/Receita</a>
         </div>
 
-    </aside>
+        <button class="botao-sair" id="botao-sair">
+            Sair do sistema
+        </button>
 
+    </aside>
 
     <main class="conteudo">
 
@@ -46,7 +44,6 @@
             <h1>Bom dia, Dr. Rafael Silva</h1>
             <p>Aqui está o resumo das atividades da sua clínica.</p>
         </header>
-
 
         <section class="indicadores">
 
@@ -76,10 +73,8 @@
 
         </section>
 
-
         <div class="linha-paineis">
 
-           
             <section class="grafico-consultas">
 
                 <h2>Visão Geral das Consultas</h2>
@@ -125,13 +120,11 @@
 
             </section>
 
-
-          
             <section class="agendamentos">
 
                 <div class="titulo-agendamentos">
                     <h2>Próximos Agendamentos</h2>
-                    <a href="#">Ver Todos</a>
+                    <a href="consultas.html">Ver Todos</a>
                 </div>
 
                 <div class="agendamento">
@@ -152,8 +145,6 @@
             </section>
 
         </div>
-
-
 
         <section class="atendimentos-recentes">
 
@@ -194,6 +185,8 @@
         </section>
 
     </main>
+
+    <script src="/js/logout.js"></script>
 
 </body>
 </html>
