@@ -1,6 +1,3 @@
-
-
-
 * {
     box-sizing: border-box;
 }
@@ -141,9 +138,6 @@ header p {
     line-height: 1.5;
 }
 
-
-/* CORES DOS INDICADORES */
-
 .card .realizadas {
     color: #27996B;
 }
@@ -213,36 +207,9 @@ header p {
 
 .coluna {
     width: 35px;
+    height: 0;
     background-color: #176B87;
     border-radius: 5px 5px 0 0;
-}
-
-.seg {
-    height: 90px;
-}
-
-.ter {
-    height: 140px;
-}
-
-.qua {
-    height: 110px;
-}
-
-.qui {
-    height: 160px;
-}
-
-.sex {
-    height: 130px;
-}
-
-.sab {
-    height: 70px;
-}
-
-.dom {
-    height: 50px;
 }
 
 .barra p {
@@ -261,6 +228,7 @@ header p {
     height: 300px;
     padding: 20px;
     border-radius: 10px;
+    overflow-y: auto;
 }
 
 .titulo-agendamentos {
@@ -349,6 +317,9 @@ td {
 .agendado {
     color: #176B87;
 }
+
+
+/* BOTÃO SAIR */
 
 .botao-sair {
     width: 100%;
