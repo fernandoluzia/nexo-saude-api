@@ -13,6 +13,56 @@ function responder(resposta, status, mensagem) {
 
 async function rotasLogin(requisicao, resposta) {
 
+    // Usuario logado
+    if (requisicao.method === 'GET' && requisicao.url === '/sessao') {
+
+        const cookies = requisicao.headers.cookie || '';
+
+        const token = cookies.split(';').map(c => c.trim())
+            .find(c => c.startsWith('sessao='));
+
+        const sessao = token ? sessoes.get(token.split('=')[1]) : null;
+
+        if (!sessao || sessao.validade < Date.now()) {
+            responder(resposta, 401, 'Sessão inválida.');
+            return true;
+        }
+
+        try {
+
+            const [usuarios] = await banco.execute(
+                `SELECT usuarios.id, usuarios.nome, usuarios.perfil
+                 FROM usuarios
+                 INNER JOIN empresas ON empresas.id = usuarios.empresa_id
+                 WHERE usuarios.id = ?
+                 AND usuarios.empresa_id = ?
+                 AND usuarios.status = 'Ativo'
+                 AND empresas.status = 'Ativo'`,
+                [sessao.id, sessao.empresa_id]
+            );
+
+            if (usuarios.length === 0) {
+                responder(resposta, 401, 'Usuário não encontrado.');
+                return true;
+            }
+
+            resposta.writeHead(200, {
+                'Content-Type': 'application/json; charset=utf-8',
+                'Cache-Control': 'no-store'
+            });
+
+            resposta.end(JSON.stringify(usuarios[0]));
+
+        } catch (erro) {
+
+            console.error(erro);
+            responder(resposta, 500, 'Erro ao buscar usuário.');
+
+        }
+
+        return true;
+    }
+
     // Logout
     if (requisicao.method === 'POST' && requisicao.url === '/logout') {
 
