@@ -1,0 +1,242 @@
+﻿
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXO Saúde - Exame Físico</title>
+    <link rel="stylesheet" href="/css/Anamnese.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <h2>NEXO Saúde</h2>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="pacientes.html">Pacientes</a>
+            <a href="consultas.html">Consultas</a>
+            <a class="ativo" href="anamnese.html">Atendimentos</a>
+            <a href="usuarios.html">Usuários</a>
+            <a href="configuracoes.html">Configurações</a>
+        </nav>
+    </aside>
+
+    <main class="conteudo-principal">
+
+        <header class="topo">
+            <input type="search" placeholder="Buscar paciente, prontuário ou CPF...">
+
+            <div class="medico">
+                <strong>Dr. Rafael Silva</strong>
+                <span>Cardiologia | CRM-SP 198.320</span>
+            </div>
+        </header>
+
+        <section class="paciente">
+
+            <div class="informacoes-paciente">
+                <h3>Mariana Silveira Costa</h3>
+                <p>42 anos • Feminino</p>
+
+                <div class="dados-paciente">
+                    <p>Prontuário: 0001241</p>
+                    <p>Convênio: Unimed</p>
+                </div>
+            </div>
+
+            <div class="botoes-paciente">
+                <button>Histórico Ambulatorial</button>
+                <button>Linha do Tempo</button>
+            </div>
+
+        </section>
+
+        <div class="abas">
+            <a href="anamnese.html">Anamnese</a>
+            <a class="ativa" href="exame-fisico.html">Exame Físico</a>
+            <a href="diagnostico.html">Diagnóstico</a>
+            <a href="prescricao.html">Prescrição</a>
+            <a href="exames.html">Exames</a>
+            <a href="evolucao.html">Evolução</a>
+            <a href="anexos.html">Anexos</a>
+        </div>
+
+        <div class="area-clinica">
+
+            <section class="formulario-anamnese">
+
+                <h2>Exame Físico</h2>
+                <p>Registro dos sinais vitais e avaliação física do paciente.</p>
+
+                <div class="secao-exame">
+
+                    <h3>Sinais Vitais</h3>
+
+                    <div class="sinais-vitais">
+
+                        <div class="campo-anamnese">
+                            <p>Temperatura</p>
+                            <input type="text" placeholder="°C">
+                        </div>
+
+                        <div class="campo-anamnese">
+                            <p>Frequência Cardíaca</p>
+                            <input type="text" placeholder="bpm">
+                        </div>
+
+                        <div class="campo-anamnese">
+                            <p>Frequência Respiratória</p>
+                            <input type="text" placeholder="irpm">
+                        </div>
+
+                        <div class="campo-anamnese">
+                            <p>Pressão Arterial</p>
+                            <input type="text" placeholder="mmHg">
+                        </div>
+
+                        <div class="campo-anamnese">
+                            <p>Saturação de Oxigênio</p>
+                            <input type="text" placeholder="%">
+                        </div>
+
+                        <div class="campo-anamnese">
+                            <p>Peso</p>
+                            <input type="text" placeholder="kg">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="secao-exame">
+
+                    <h3>Avaliação Geral</h3>
+
+                    <div class="avaliacao-geral">
+
+                        <div class="campo-anamnese">
+                            <p>Estado Geral</p>
+                            <input type="text" placeholder="Estado do paciente">
+                        </div>
+
+                        <div class="campo-anamnese">
+                            <p>Hidratação</p>
+                            <input type="text" placeholder="Estado de hidratação">
+                        </div>
+
+                        <div class="campo-anamnese">
+                            <p>Cor da Pele</p>
+                            <input type="text" placeholder="Coloração da pele">
+                        </div>
+
+                        <div class="campo-anamnese">
+                            <p>Temperatura da Pele</p>
+                            <input type="text" placeholder="Temperatura da pele">
+                        </div>
+
+                        <div class="campo-anamnese">
+                            <p>Tônus Muscular</p>
+                            <input type="text" placeholder="Tônus muscular">
+                        </div>
+
+                        <div class="campo-anamnese">
+                            <p>Estado Nutricional</p>
+                            <input type="text" placeholder="Estado nutricional">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="secao-exame">
+
+                    <h3>Exame por Sistemas</h3>
+
+                    <div class="sistema-exame">
+                        <p>Cardiovascular</p>
+                        <input type="text" placeholder="Descreva a avaliação cardiovascular...">
+                    </div>
+
+                    <div class="sistema-exame">
+                        <p>Respiratório</p>
+                        <input type="text" placeholder="Descreva a avaliação respiratória...">
+                    </div>
+
+                    <div class="sistema-exame">
+                        <p>Abdominal</p>
+                        <input type="text" placeholder="Descreva a avaliação abdominal...">
+                    </div>
+
+                    <div class="sistema-exame">
+                        <p>Neurológico</p>
+                        <input type="text" placeholder="Descreva a avaliação neurológica...">
+                    </div>
+
+                </div>
+
+                <div class="campo-anamnese">
+                    <p>Observações Clínicas</p>
+                    <input type="text" placeholder="Registre outras informações relevantes...">
+                </div>
+
+                <div class="acoes-exame">
+                    <button class="botao-limpar">Limpar</button>
+                    <button class="botao-salvar">Salvar Exame Físico</button>
+                </div>
+
+            </section>
+
+            <aside class="coluna-direita">
+
+                <div class="cartao-clinico cartao-alergia">
+                    <h3>
+                        <img src="/assets/warning.svg" alt="Atenção">
+                        Alergias e Reações
+                    </h3>
+                    <p>Penicilina</p>
+                </div>
+
+                <div class="cartao-clinico">
+                    <h3>Hipótese Diagnóstica</h3>
+                    <p>CID-10: I10</p>
+                    <p>Hipertensão essencial (primária)</p>
+                </div>
+
+                <div class="cartao-clinico">
+                    <h3>Prescrição Médica</h3>
+                    <p>Losartana 50 mg</p>
+                    <p>Anlodipino 5 mg</p>
+                </div>
+
+                <div class="cartao-clinico">
+                    <h3>Pedidos de Exames</h3>
+                    <p>Hemograma completo</p>
+                    <p>Creatinina</p>
+                    <p>Eletrocardiograma (ECG)</p>
+                </div>
+
+                <div class="cartao-clinico cartao-anatomia">
+
+                    <h3>Visualização Anatômica</h3>
+                    <p>Modelo anatômico para apoio à avaliação clínica.</p>
+
+                    <div class="visualizacao-corpo">
+                        <video src="/assets/gif.mp4" autoplay loop muted playsinline></video>
+                    </div>
+
+                    <button>Explorar anatomia</button>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

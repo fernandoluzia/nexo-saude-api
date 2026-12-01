@@ -1,12 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>NEXO Saúde - Nova Consulta</title>
-
     <link rel="stylesheet" href="/css/cadastro-consulta.css">
 </head>
 
@@ -25,9 +24,7 @@
             <a href="configuracoes.html">Configurações</a>
         </nav>
 
-        <button class="botao-sair" id="botao-sair">
-            Sair do sistema
-        </button>
+        <button class="botao-sair" id="botao-sair">Sair do sistema</button>
 
     </aside>
 
@@ -36,14 +33,13 @@
         <header>
 
             <h1 id="titulo">Nova Consulta</h1>
-
-            <p id="descricao">
-                Preencha os dados para agendar uma consulta.
-            </p>
+            <p id="descricao">Preencha os dados para agendar uma consulta.</p>
 
         </header>
 
         <form id="form-consulta">
+
+            <!-- DADOS DO ATENDIMENTO -->
 
             <section class="cartao">
 
@@ -52,41 +48,34 @@
                 <div class="linha">
 
                     <div class="campo">
-
                         <label for="paciente">Paciente</label>
-
                         <select id="paciente" required>
                             <option value="">Selecione o paciente</option>
                         </select>
-
                     </div>
 
                     <div class="campo">
-
                         <label for="medico">Médico responsável</label>
-
                         <select id="medico" required>
                             <option value="">Selecione o médico</option>
                         </select>
-
                     </div>
 
                 </div>
 
                 <div class="campo">
-
                     <label for="tipo">Tipo de consulta</label>
-
                     <select id="tipo" required>
                         <option value="">Selecione o tipo</option>
                         <option value="Primeira consulta">Primeira consulta</option>
                         <option value="Retorno">Retorno</option>
                         <option value="Acompanhamento">Acompanhamento</option>
                     </select>
-
                 </div>
 
             </section>
+
+            <!-- AGENDAMENTO -->
 
             <section class="cartao">
 
@@ -95,19 +84,13 @@
                 <div class="linha">
 
                     <div class="campo">
-
                         <label for="data">Data da consulta</label>
-
                         <input type="date" id="data" required>
-
                     </div>
 
                     <div class="campo">
-
                         <label for="horario">Horário</label>
-
                         <input type="time" id="horario" required>
-
                     </div>
 
                 </div>
@@ -127,32 +110,26 @@
 
             </section>
 
+            <!-- OBSERVAÇÕES -->
+
             <section class="cartao">
 
                 <h2>Observações</h2>
 
                 <div class="campo">
-
-                    <label for="observacoes">
-                        Informações adicionais
-                    </label>
-
-                    <textarea id="observacoes"
-                        placeholder="Digite as observações da consulta..."></textarea>
-
+                    <label for="observacoes">Informações adicionais</label>
+                    <textarea id="observacoes" placeholder="Digite as observações da consulta..."></textarea>
                 </div>
 
             </section>
 
+            <!-- BOTÕES -->
+
             <div class="botoes">
 
-                <a class="cancelar" href="consultas.html">
-                    Cancelar
-                </a>
+                <a class="cancelar" href="consultas.html">Cancelar</a>
 
-                <button class="cadastrar" id="cadastrar" type="submit">
-                    Agendar consulta
-                </button>
+                <button class="cadastrar" id="cadastrar" type="submit">Agendar consulta</button>
 
             </div>
 

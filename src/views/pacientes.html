@@ -1,12 +1,11 @@
-﻿<!DOCTYPE html>
+﻿
+<!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>NEXO Saúde - Pacientes</title>
-
     <link rel="stylesheet" href="/css/pacientes.css">
 </head>
 
@@ -19,11 +18,10 @@
         <nav>
             <a href="dashboard.html">Dashboard</a>
             <a class="ativo" href="pacientes.html">Pacientes</a>
-            <a href="./consultas.html">Consultas</a>
+            <a href="consultas.html">Consultas</a>
             <a href="anamnese.html">Atendimentos</a>
-            <a href="./usuarios.html">Usuários</a>
-            <a href="./configuracoes.html">Configurações</a>
-
+            <a href="usuarios.html">Usuários</a>
+            <a href="configuracoes.html">Configurações</a>
         </nav>
 
     </aside>
@@ -34,16 +32,16 @@
             <h1>Gestão de Pacientes</h1>
             <p>Gerencie os pacientes cadastrados na clínica.</p>
 
-            <a class="novo-paciente" href="/cadastro-paciente.html" id="novo-paciente">
-                 + Novo Paciente
+            <a class="novo-paciente" href="cadastro-paciente.html" id="novo-paciente">
+                + Novo Paciente
             </a>
         </header>
 
-        <!-- Filtros de pacientes -->
+        <!-- FILTROS DE PACIENTES -->
+
         <section class="filtros">
 
-            <input type="text" id="busca"
-                placeholder="Buscar por nome, CPF ou prontuário...">
+            <input type="text" id="busca" placeholder="Buscar por nome, CPF ou prontuário...">
 
             <select id="filtro-status">
                 <option value="">Todos os status</option>
@@ -59,7 +57,8 @@
 
         </section>
 
-        <!-- Tabela de pacientes -->
+        <!-- TABELA DE PACIENTES -->
+
         <section class="lista-pacientes">
 
             <table>
@@ -78,8 +77,8 @@
                 </thead>
 
                 <!-- Pacientes carregados pelo JavaScript -->
-                <tbody id="tabela-pacientes">
 
+                <tbody id="tabela-pacientes">
                 </tbody>
 
             </table>
@@ -100,9 +99,8 @@
 
     </main>
 
-    <!-- JavaScript da página -->
     <script src="/js/pacientes.js"></script>
 
 </body>
-</html>
 
+</html>

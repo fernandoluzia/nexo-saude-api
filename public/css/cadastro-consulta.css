@@ -1,3 +1,4 @@
+
 /* CONFIGURAÇÕES GERAIS */
 
 * {
@@ -73,6 +74,8 @@ body {
     padding: 30px 40px;
 }
 
+/* CABEÇALHO */
+
 header h1 {
     color: #173B57;
     font-size: 28px;
@@ -82,8 +85,7 @@ header h1 {
 header p {
     color: #738394;
     font-size: 15px;
-    margin-top: 10px;
-    margin-bottom: 30px;
+    margin: 10px 0 30px;
 }
 
 /* CARTÕES */
@@ -137,7 +139,6 @@ header p {
     color: #526477;
     font-family: Arial, sans-serif;
     font-size: 14px;
-    outline: none;
 }
 
 .campo input,
@@ -153,6 +154,7 @@ header p {
 .campo input:focus,
 .campo select:focus,
 .campo textarea:focus {
+    outline: 2px solid #176B87;
     border-color: #176B87;
 }
 
@@ -169,13 +171,20 @@ header p {
     margin-top: 25px;
 }
 
-.cancelar {
+.cancelar,
+.cadastrar {
     padding: 14px 25px;
-    border: 1px solid #176B87;
     border-radius: 8px;
+    font-size: 14px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.cancelar {
+    background-color: white;
+    border: 1px solid #176B87;
     color: #176B87;
     text-decoration: none;
-    font-size: 14px;
 }
 
 .cancelar:hover {
@@ -185,13 +194,82 @@ header p {
 .cadastrar {
     background-color: #176B87;
     color: white;
-    padding: 14px 25px;
     border: none;
-    border-radius: 8px;
-    font-size: 14px;
-    cursor: pointer;
 }
 
 .cadastrar:hover {
     background-color: #145A72;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1100px) {
+
+    .conteudo {
+        padding: 25px;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .sidebar {
+        width: 150px;
+        min-width: 150px;
+        padding: 15px;
+    }
+
+    .sidebar h2 {
+        font-size: 18px;
+    }
+
+    .sidebar nav a {
+        font-size: 12px;
+        padding: 10px 5px;
+    }
+
+    .conteudo {
+        padding: 15px;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    .cartao {
+        padding: 15px;
+    }
+
+    .linha {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .botoes {
+        flex-direction: column;
+    }
+
+    .cancelar,
+    .cadastrar {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    body {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+    }
+
+    .botao-sair {
+        margin-top: 20px;
+    }
+
 }

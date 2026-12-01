@@ -1,0 +1,228 @@
+﻿
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXO Saúde - Prescrição</title>
+    <link rel="stylesheet" href="/css/Anamnese.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <h2>NEXO Saúde</h2>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="pacientes.html">Pacientes</a>
+            <a href="consultas.html">Consultas</a>
+            <a class="ativo" href="anamnese.html">Atendimentos</a>
+            <a href="usuarios.html">Usuários</a>
+            <a href="configuracoes.html">Configurações</a>
+        </nav>
+    </aside>
+
+    <main class="conteudo-principal">
+
+        <header class="topo">
+            <input type="search" placeholder="Buscar paciente, prontuário ou CPF...">
+
+            <div class="medico">
+                <strong>Dr. Rafael Silva</strong>
+                <span>Cardiologia | CRM-SP 198.320</span>
+            </div>
+        </header>
+
+        <section class="paciente">
+
+            <div class="informacoes-paciente">
+                <h3>Mariana Silveira Costa</h3>
+                <p>42 anos • Feminino</p>
+
+                <div class="dados-paciente">
+                    <p>Prontuário: 0001241</p>
+                    <p>Convênio: Unimed</p>
+                </div>
+            </div>
+
+            <div class="botoes-paciente">
+                <button>Histórico Ambulatorial</button>
+                <button>Linha do Tempo</button>
+            </div>
+
+        </section>
+
+        <div class="abas">
+            <a href="anamnese.html">Anamnese</a>
+            <a href="exame-fisico.html">Exame Físico</a>
+            <a href="diagnostico.html">Diagnóstico</a>
+            <a class="ativa" href="prescricao.html">Prescrição</a>
+            <a href="exames.html">Exames</a>
+            <a href="evolucao.html">Evolução</a>
+            <a href="anexos.html">Anexos</a>
+        </div>
+
+        <div class="area-clinica">
+
+            <section class="formulario-anamnese">
+
+                <h2>Prescrição Médica</h2>
+                <p>Registro dos medicamentos e orientações para o tratamento do paciente.</p>
+
+                <div class="secao-exame">
+
+                    <h3>Adicionar Medicamento</h3>
+
+                    <div class="campo-anamnese">
+                        <p>Nome do medicamento</p>
+                        <input type="text" placeholder="Informe o nome do medicamento...">
+                    </div>
+
+                    <div class="campo-anamnese">
+                        <p>Apresentação</p>
+                        <input type="text" placeholder="Comprimido, cápsula, solução...">
+                    </div>
+
+                    <div class="campo-anamnese">
+                        <p>Concentração</p>
+                        <input type="text" placeholder="Informe a concentração...">
+                    </div>
+
+                    <div class="campo-anamnese">
+                        <p>Dose</p>
+                        <input type="text" placeholder="Informe a dose por administração...">
+                    </div>
+
+                    <div class="campo-anamnese">
+                        <p>Via de administração</p>
+                        <input type="text" placeholder="Oral, intravenosa, intramuscular...">
+                    </div>
+
+                    <div class="campo-anamnese">
+                        <p>Frequência</p>
+                        <input type="text" placeholder="Informe a frequência de administração...">
+                    </div>
+
+                    <div class="campo-anamnese">
+                        <p>Duração do tratamento</p>
+                        <input type="text" placeholder="Informe a duração do tratamento...">
+                    </div>
+
+                    <div class="campo-anamnese">
+                        <p>Quantidade</p>
+                        <input type="text" placeholder="Informe a quantidade prescrita...">
+                    </div>
+
+                    <div class="acoes-exame">
+                        <button class="botao-salvar">Adicionar Medicamento</button>
+                    </div>
+
+                </div>
+
+                <div class="secao-exame">
+
+                    <h3>Medicamentos Prescritos</h3>
+
+                    <div class="sistema-exame">
+                        <h3>Losartana 50 mg</h3>
+                        <p>Medicamento de exemplo</p>
+
+                        <div class="acoes-exame">
+                            <button class="botao-limpar">Editar</button>
+                            <button class="botao-limpar">Excluir</button>
+                        </div>
+                    </div>
+
+                    <div class="sistema-exame">
+                        <h3>Anlodipino 5 mg</h3>
+                        <p>Medicamento de exemplo</p>
+
+                        <div class="acoes-exame">
+                            <button class="botao-limpar">Editar</button>
+                            <button class="botao-limpar">Excluir</button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="secao-exame">
+
+                    <h3>Orientações Médicas</h3>
+
+                    <div class="campo-anamnese">
+                        <p>Orientações ao paciente</p>
+                        <input type="text" placeholder="Informe as orientações para o tratamento...">
+                    </div>
+
+                    <div class="campo-anamnese">
+                        <p>Cuidados e recomendações</p>
+                        <input type="text" placeholder="Informe os cuidados necessários...">
+                    </div>
+
+                    <div class="campo-anamnese">
+                        <p>Retorno médico</p>
+                        <input type="text" placeholder="Informe o prazo para retorno...">
+                    </div>
+
+                </div>
+
+                <div class="acoes-exame">
+                    <button class="botao-limpar">Limpar</button>
+                    <button class="botao-salvar">Salvar Prescrição</button>
+                </div>
+
+            </section>
+
+            <aside class="coluna-direita">
+
+                <div class="cartao-clinico cartao-alergia">
+                    <h3>
+                        <img src="/assets/warning.svg" alt="Atenção">
+                        Alergias e Reações
+                    </h3>
+                    <p>Penicilina</p>
+                </div>
+
+                <div class="cartao-clinico">
+                    <h3>Hipótese Diagnóstica</h3>
+                    <p>CID-10: I10</p>
+                    <p>Hipertensão essencial (primária)</p>
+                </div>
+
+                <div class="cartao-clinico">
+                    <h3>Prescrição Médica</h3>
+                    <p>Losartana 50 mg</p>
+                    <p>Anlodipino 5 mg</p>
+                </div>
+
+                <div class="cartao-clinico">
+                    <h3>Pedidos de Exames</h3>
+                    <p>Hemograma completo</p>
+                    <p>Creatinina</p>
+                    <p>Eletrocardiograma (ECG)</p>
+                </div>
+
+                <div class="cartao-clinico cartao-anatomia">
+
+                    <h3>Visualização Anatômica</h3>
+                    <p>Modelo anatômico para apoio à avaliação clínica.</p>
+
+                    <div class="visualizacao-corpo">
+                        <video src="/assets/gif.mp4" autoplay loop muted playsinline></video>
+                    </div>
+
+                    <button>Explorar anatomia</button>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>
