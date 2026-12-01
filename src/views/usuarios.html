@@ -1,11 +1,11 @@
-﻿<!DOCTYPE html>
+﻿
+<!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NEXO Saúde - Usuários</title>
-
     <link rel="stylesheet" href="/css/usuarios.css">
 </head>
 
@@ -24,13 +24,13 @@
             <a href="configuracoes.html">Configurações</a>
         </nav>
 
-        <button class="botao-sair" id="botao-sair">
-            Sair do sistema
-        </button>
+        <button class="botao-sair" id="botao-sair">Sair do sistema</button>
 
     </aside>
 
     <main class="conteudo-principal">
+
+        <!-- CABEÇALHO -->
 
         <header class="cabecalho">
 
@@ -39,16 +39,15 @@
                 <p>Gerencie os usuários e níveis de acesso ao sistema.</p>
             </div>
 
-            <button class="novo-usuario" id="novo-usuario">
-                + Novo usuário
-            </button>
+            <button class="novo-usuario" id="novo-usuario">+ Novo usuário</button>
 
         </header>
 
+        <!-- FILTROS -->
+
         <section class="filtros">
 
-            <input class="pesquisa" id="pesquisa" type="search"
-                placeholder="Buscar profissional...">
+            <input class="pesquisa" id="pesquisa" type="search" placeholder="Buscar profissional...">
 
             <select class="filtro-cargo" id="filtro-cargo">
                 <option value="">Todos os cargos</option>
@@ -59,9 +58,9 @@
 
         </section>
 
-        <!-- Lista de usuarios -->
-        <section class="equipe" id="equipe">
+        <!-- LISTA DE USUÁRIOS -->
 
+        <section class="equipe" id="equipe">
         </section>
 
     </main>

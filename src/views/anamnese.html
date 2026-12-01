@@ -13,8 +13,6 @@
 
 <body>
 
-   
-
     <aside class="sidebar">
 
         <h2>NEXO Saúde</h2>
@@ -24,18 +22,13 @@
             <a href="pacientes.html">Pacientes</a>
             <a href="consultas.html">Consultas</a>
             <a class="ativo" href="anamnese.html">Atendimentos</a>
-            <a href="./usuarios.html">Usuários</a>
-            <a href="./configuracoes.html">Configurações</a>
+            <a href="usuarios.html">Usuários</a>
+            <a href="configuracoes.html">Configurações</a>
         </nav>
 
     </aside>
 
-
-
     <main class="conteudo-principal">
-
-
-      
 
         <header class="topo">
 
@@ -47,9 +40,6 @@
             </div>
 
         </header>
-
-
-       
 
         <section class="paciente">
 
@@ -73,28 +63,19 @@
 
         </section>
 
-
-        
-
         <div class="abas">
 
-            <button class="ativa">Anamnese</button>
-            <button>Exame Físico</button>
-            <button>Diagnóstico</button>
-            <button>Prescrição</button>
-            <button>Exames</button>
-            <button>Evolução</button>
-            <button>Anexos</button>
+            <a class="ativa" href="anamnese.html">Anamnese</a>
+            <a href="exame-fisico.html">Exame Físico</a>
+            <a href="diagnostico.html">Diagnóstico</a>
+            <a href="prescricao.html">Prescrição</a>
+            <a href="exames.html">Exames</a>
+            <a href="evolucao.html">Evolução</a>
+            <a href="anexos.html">Anexos</a>
 
         </div>
 
-
-       
-
         <div class="area-clinica">
-
-
-           
 
             <section class="formulario-anamnese">
 
@@ -102,102 +83,81 @@
 
                 <p>Registro das informações clínicas do paciente.</p>
 
-
-                
-
                 <div class="campo-anamnese">
 
-                    <label>Queixa Principal (QP)</label>
+                    <p>Queixa Principal (QP)</p>
 
                     <textarea rows="3" placeholder="Descreva a queixa principal..."></textarea>
 
                 </div>
 
-
-               
-
                 <div class="campo-anamnese">
 
-                    <label>Duração dos sintomas</label>
+                    <p>Duração dos sintomas</p>
 
                     <input type="text" placeholder="Ex.: 3 dias, 2 semanas...">
 
                 </div>
 
-
-            
-
                 <div class="campo-anamnese">
 
-                    <label>História da Doença Atual (HDA)</label>
+                    <p>História da Doença Atual (HDA)</p>
 
                     <textarea rows="4" placeholder="Início, evolução e características dos sintomas..."></textarea>
 
                 </div>
 
-
-
                 <div class="campo-anamnese">
 
-                    <label>Antecedentes Pessoais Patológicos (APP)</label>
+                    <p>Antecedentes Pessoais Patológicos (APP)</p>
 
                     <textarea rows="3" placeholder="Doenças, cirurgias e internações..."></textarea>
 
                 </div>
 
-
-             
-
                 <div class="campo-anamnese">
 
-                    <label>Antecedentes Familiares (AF)</label>
+                    <p>Antecedentes Familiares (AF)</p>
 
                     <textarea rows="3" placeholder="Histórico de doenças na família..."></textarea>
 
                 </div>
 
-
-              
-
                 <div class="campo-anamnese">
 
-                    <label>Hábitos de Vida (HV)</label>
+                    <p>Hábitos de Vida (HV)</p>
 
                     <textarea rows="3" placeholder="Alimentação, exercícios, tabagismo..."></textarea>
 
                 </div>
 
-
-          
-
                 <div class="campo-anamnese">
 
-                    <label>Revisão de Sistemas (RSDA)</label>
+                    <p>Revisão de Sistemas (RSDA)</p>
 
                     <textarea rows="4" placeholder="Sintomas relacionados aos sistemas..."></textarea>
 
                 </div>
 
-
-             
-
                 <div class="campo-anamnese">
 
-                    <label>Observações / Impressão Inicial</label>
+                    <p>Observações / Impressão Inicial</p>
 
                     <textarea rows="3" placeholder="Observações clínicas importantes..."></textarea>
 
                 </div>
 
+                <div class="acoes-exame">
+
+                    <button class="botao-limpar">Limpar</button>
+
+                    <button class="botao-salvar">Salvar Anamnese</button>
+
+                </div>
+
             </section>
 
-
-         
-
             <aside class="coluna-direita">
-
-
-            
 
                 <div class="cartao-clinico cartao-alergia">
 
@@ -210,9 +170,6 @@
 
                 </div>
 
-
-            
-
                 <div class="cartao-clinico">
 
                     <h3>Hipótese Diagnóstica</h3>
@@ -223,9 +180,6 @@
 
                 </div>
 
-
-               
-
                 <div class="cartao-clinico">
 
                     <h3>Prescrição Médica</h3>
@@ -235,9 +189,6 @@
                     <p>Anlodipino 5 mg</p>
 
                 </div>
-
-
-               
 
                 <div class="cartao-clinico">
 
@@ -251,9 +202,6 @@
 
                 </div>
 
-
-               
-
                 <div class="cartao-clinico cartao-anatomia">
 
                     <h3>Visualização Anatômica</h3>
@@ -262,11 +210,7 @@
 
                     <div class="visualizacao-corpo">
 
-                        <video autoplay loop muted playsinline>
-
-                            <source src="/assets/gif.mp4" type="video/mp4">
-
-                        </video>
+                        <video src="/assets/gif.mp4" autoplay loop muted playsinline></video>
 
                     </div>
 
@@ -281,4 +225,5 @@
     </main>
 
 </body>
+
 </html>

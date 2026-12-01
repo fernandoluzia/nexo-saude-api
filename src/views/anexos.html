@@ -1,0 +1,218 @@
+﻿
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXO Saúde - Anexos</title>
+    <link rel="stylesheet" href="/css/Anamnese.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <h2>NEXO Saúde</h2>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="pacientes.html">Pacientes</a>
+            <a href="consultas.html">Consultas</a>
+            <a class="ativo" href="anamnese.html">Atendimentos</a>
+            <a href="usuarios.html">Usuários</a>
+            <a href="configuracoes.html">Configurações</a>
+        </nav>
+    </aside>
+
+    <main class="conteudo-principal">
+
+        <header class="topo">
+            <input type="search" placeholder="Buscar paciente, prontuário ou CPF...">
+
+            <div class="medico">
+                <strong>Dr. Rafael Silva</strong>
+                <span>Cardiologia | CRM-SP 198.320</span>
+            </div>
+        </header>
+
+        <section class="paciente">
+
+            <div class="informacoes-paciente">
+                <h3>Mariana Silveira Costa</h3>
+                <p>42 anos • Feminino</p>
+
+                <div class="dados-paciente">
+                    <p>Prontuário: 0001241</p>
+                    <p>Convênio: Unimed</p>
+                </div>
+            </div>
+
+            <div class="botoes-paciente">
+                <button>Histórico Ambulatorial</button>
+                <button>Linha do Tempo</button>
+            </div>
+
+        </section>
+
+        <div class="abas">
+            <a href="anamnese.html">Anamnese</a>
+            <a href="exame-fisico.html">Exame Físico</a>
+            <a href="diagnostico.html">Diagnóstico</a>
+            <a href="prescricao.html">Prescrição</a>
+            <a href="exames.html">Exames</a>
+            <a href="evolucao.html">Evolução</a>
+            <a class="ativa" href="anexos.html">Anexos</a>
+        </div>
+
+        <div class="area-clinica">
+
+            <section class="formulario-anamnese">
+
+                <h2>Documentos e Anexos</h2>
+                <p>Gerenciamento dos documentos e arquivos relacionados ao prontuário do paciente.</p>
+
+                <div class="secao-exame">
+
+                    <h3>Adicionar Novo Documento</h3>
+
+                    <div class="campo-anamnese">
+                        <p>Nome do documento</p>
+                        <input type="text" placeholder="Informe o nome do documento...">
+                    </div>
+
+                    <div class="campo-anamnese">
+                        <p>Tipo de documento</p>
+                        <input type="text" placeholder="Exame, laudo, relatório, atestado...">
+                    </div>
+
+                    <div class="campo-anamnese">
+                        <p>Data do documento</p>
+                        <input type="date">
+                    </div>
+
+                    <div class="campo-anamnese">
+                        <p>Selecionar arquivo</p>
+                        <input type="file" accept=".pdf,.jpg,.jpeg,.png">
+                    </div>
+
+                    <div class="campo-anamnese">
+                        <p>Descrição do documento</p>
+                        <input type="text" placeholder="Informe uma descrição do arquivo...">
+                    </div>
+
+                    <div class="acoes-exame">
+                        <button class="botao-limpar">Limpar</button>
+                        <button class="botao-salvar">Adicionar Anexo</button>
+                    </div>
+
+                </div>
+
+                <div class="secao-exame">
+
+                    <h3>Documentos Anexados</h3>
+
+                    <div class="campo-anamnese">
+                        <input type="search" placeholder="Buscar documento...">
+                    </div>
+
+                    <div class="secao-exame">
+
+                        <div class="sistema-exame">
+                            <h3>Hemograma Completo</h3>
+                            <p>Tipo: Resultado de exame</p>
+                            <p>Arquivo: hemograma.pdf</p>
+                            <p>Data: 25/11/2026</p>
+                            <p>Responsável: Dr. Rafael Silva</p>
+
+                            <div class="acoes-exame">
+                                <button class="botao-limpar">Visualizar</button>
+                                <button class="botao-limpar">Baixar</button>
+                                <button class="botao-limpar">Excluir</button>
+                            </div>
+                        </div>
+
+                        <div class="sistema-exame">
+                            <h3>Eletrocardiograma</h3>
+                            <p>Tipo: Exame cardiológico</p>
+                            <p>Arquivo: eletrocardiograma.pdf</p>
+                            <p>Data: 25/11/2026</p>
+                            <p>Responsável: Dr. Rafael Silva</p>
+
+                            <div class="acoes-exame">
+                                <button class="botao-limpar">Visualizar</button>
+                                <button class="botao-limpar">Baixar</button>
+                                <button class="botao-limpar">Excluir</button>
+                            </div>
+                        </div>
+
+                        <div class="sistema-exame">
+                            <h3>Relatório Médico</h3>
+                            <p>Tipo: Relatório clínico</p>
+                            <p>Arquivo: relatorio-medico.pdf</p>
+                            <p>Data: 10/11/2026</p>
+                            <p>Responsável: Dr. Rafael Silva</p>
+
+                            <div class="acoes-exame">
+                                <button class="botao-limpar">Visualizar</button>
+                                <button class="botao-limpar">Baixar</button>
+                                <button class="botao-limpar">Excluir</button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <aside class="coluna-direita">
+
+                <div class="cartao-clinico cartao-alergia">
+                    <h3>
+                        <img src="/assets/warning.svg" alt="Atenção">
+                        Alergias e Reações
+                    </h3>
+                    <p>Penicilina</p>
+                </div>
+
+                <div class="cartao-clinico">
+                    <h3>Hipótese Diagnóstica</h3>
+                    <p>CID-10: I10</p>
+                    <p>Hipertensão essencial (primária)</p>
+                </div>
+
+                <div class="cartao-clinico">
+                    <h3>Prescrição Médica</h3>
+                    <p>Losartana 50 mg</p>
+                    <p>Anlodipino 5 mg</p>
+                </div>
+
+                <div class="cartao-clinico">
+                    <h3>Pedidos de Exames</h3>
+                    <p>Hemograma completo</p>
+                    <p>Creatinina</p>
+                    <p>Eletrocardiograma (ECG)</p>
+                </div>
+
+                <div class="cartao-clinico cartao-anatomia">
+
+                    <h3>Visualização Anatômica</h3>
+                    <p>Modelo anatômico para apoio à avaliação clínica.</p>
+
+                    <div class="visualizacao-corpo">
+                        <video src="/assets/gif.mp4" autoplay loop muted playsinline></video>
+                    </div>
+
+                    <button>Explorar anatomia</button>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

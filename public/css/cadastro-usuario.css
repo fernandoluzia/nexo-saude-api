@@ -1,3 +1,6 @@
+
+/* CONFIGURAÇÕES GERAIS */
+
 * {
     margin: 0;
     padding: 0;
@@ -6,50 +9,73 @@
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #f5f7fa;
-    color: #173b57;
+    background-color: #F5F7FA;
+    color: #173B57;
     display: flex;
     min-height: 100vh;
 }
 
-/* Menu lateral */
+/* MENU LATERAL */
+
 .sidebar {
     width: 250px;
-    background-color: #173b57;
-    padding: 30px;
-    color: white;
-    flex-shrink: 0;
+    min-width: 250px;
+    background-color: #173B57;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
 }
 
 .sidebar h2 {
+    color: white;
     font-size: 24px;
-    margin-bottom: 50px;
-}
-
-.sidebar nav {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
+    margin-bottom: 40px;
 }
 
 .sidebar nav a {
-    color: white;
+    display: block;
+    color: #D9E8F0;
     text-decoration: none;
     font-size: 15px;
     padding: 12px;
-    border-radius: 6px;
+    margin-bottom: 8px;
+    border-radius: 8px;
 }
 
-.sidebar nav a:hover,
+.sidebar nav a:hover {
+    background-color: #28516F;
+    color: white;
+}
+
 .sidebar nav .ativo {
-    background-color: #28516e;
+    background-color: #EAF3F8;
+    color: #173B57;
 }
 
-/* Conteudo principal */
+.botao-sair {
+    margin-top: auto;
+    padding: 12px;
+    background-color: transparent;
+    color: white;
+    border: 1px solid #D9E8F0;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.botao-sair:hover {
+    background-color: #28516F;
+}
+
+/* CONTEÚDO PRINCIPAL */
+
 .conteudo-principal {
     flex: 1;
+    min-width: 0;
     padding: 30px;
 }
+
+/* CABEÇALHO */
 
 .cabecalho {
     margin-bottom: 30px;
@@ -61,14 +87,15 @@ body {
 }
 
 .cabecalho p {
-    color: #64748b;
+    color: #64748B;
     font-size: 14px;
 }
 
-/* Cards */
+/* CARDS */
+
 .card {
     background-color: white;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #E2E8F0;
     border-radius: 8px;
     padding: 25px;
     margin-bottom: 20px;
@@ -79,7 +106,8 @@ body {
     margin-bottom: 25px;
 }
 
-/* Campos */
+/* CAMPOS DO FORMULÁRIO */
+
 .linha {
     display: flex;
     gap: 20px;
@@ -87,6 +115,7 @@ body {
 
 .campo {
     flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     margin-bottom: 20px;
@@ -103,58 +132,130 @@ body {
     width: 100%;
     height: 42px;
     padding: 10px;
-    border: 1px solid #cbd5e1;
+    border: 1px solid #CBD5E1;
     border-radius: 6px;
-    background-color: #f5f7fa;
+    background-color: #F5F7FA;
+    color: #173B57;
+    font-family: Arial, sans-serif;
     font-size: 14px;
+}
+
+.campo input:focus,
+.campo select:focus {
+    outline: 2px solid #176B87;
+    border-color: #176B87;
 }
 
 [hidden] {
     display: none;
 }
 
-/* Botoes */
+/* BOTÕES */
+
 .botoes {
     display: flex;
     justify-content: flex-end;
     gap: 15px;
 }
 
-.cancelar {
+.cancelar,
+.cadastrar {
     padding: 12px 25px;
-    border: 1px solid #173b57;
     border-radius: 6px;
-    color: #173b57;
-    text-decoration: none;
     font-size: 14px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.cancelar {
+    background-color: white;
+    border: 1px solid #173B57;
+    color: #173B57;
+    text-decoration: none;
+}
+
+.cancelar:hover {
+    background-color: #EAF3F8;
 }
 
 .cadastrar {
-    padding: 12px 25px;
-    background-color: #176b87;
+    background-color: #176B87;
     color: white;
     border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 14px;
 }
 
 .cadastrar:hover {
-    background-color: #173b57;
+    background-color: #173B57;
 }
 
-.botao-sair {
-    width: 100%;
-    padding: 12px;
-    margin-top: 30px;
-    background-color: transparent;
-    color: white;
-    border: 1px solid white;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 14px;
+/* RESPONSIVIDADE */
+
+@media (max-width: 1100px) {
+
+    .conteudo-principal {
+        padding: 25px;
+    }
+
 }
 
-.botao-sair:hover {
-    background-color: #28516e;
+@media (max-width: 700px) {
+
+    .sidebar {
+        width: 150px;
+        min-width: 150px;
+        padding: 15px;
+    }
+
+    .sidebar h2 {
+        font-size: 18px;
+    }
+
+    .sidebar nav a {
+        font-size: 12px;
+        padding: 10px 5px;
+    }
+
+    .conteudo-principal {
+        padding: 15px;
+    }
+
+    .cabecalho h1 {
+        font-size: 22px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .linha {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .botoes {
+        flex-direction: column;
+    }
+
+    .cancelar,
+    .cadastrar {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    body {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .botao-sair {
+        margin-top: 20px;
+    }
+
 }

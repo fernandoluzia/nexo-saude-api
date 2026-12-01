@@ -1,3 +1,4 @@
+
 const fs = require('node:fs/promises');
 const path = require('node:path');
 
@@ -30,6 +31,12 @@ const telas = {
     '/consultas.html': 'consultas.html',
     '/cadastro-consulta.html': 'cadastro-consulta.html',
     '/anamnese.html': 'anamnese.html',
+    '/exame-fisico.html': 'exame-fisico.html',
+    '/diagnostico.html': 'diagnostico.html',
+    '/prescricao.html': 'prescricao.html',
+    '/exames.html': 'exames.html',
+    '/evolucao.html': 'evolucao.html',
+    '/anexos.html': 'anexos.html',
     '/usuarios.html': 'usuarios.html',
     '/cadastro-usuario.html': 'cadastro-usuario.html',
     '/configuracoes.html': 'configuracoes.html',

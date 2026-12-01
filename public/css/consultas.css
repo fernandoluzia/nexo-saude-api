@@ -1,3 +1,4 @@
+
 /* CONFIGURAÇÕES GERAIS */
 
 * {
@@ -89,6 +90,7 @@ header p {
     color: #738394;
     font-size: 15px;
     margin-top: 10px;
+    padding-right: 180px;
 }
 
 .nova-consulta {
@@ -142,8 +144,7 @@ header p {
 .cartao p {
     color: #526477;
     font-size: 14px;
-    margin-top: 8px;
-    margin-bottom: 0;
+    margin: 8px 0 0;
 }
 
 .icone {
@@ -157,22 +158,28 @@ header p {
     font-size: 26px;
 }
 
-.azul {
+/* CORES DOS INDICADORES E STATUS */
+
+.azul,
+.agendada {
     background-color: #E5F3FC;
     color: #176B87;
 }
 
-.verde {
+.verde,
+.confirmada {
     background-color: #E8F5E9;
     color: #2E7D32;
 }
 
-.laranja {
+.laranja,
+.realizada {
     background-color: #FFF4E5;
     color: #D97706;
 }
 
-.vermelho {
+.vermelho,
+.cancelada {
     background-color: #FDECEC;
     color: #DC3545;
 }
@@ -191,14 +198,21 @@ header p {
     min-height: 90px;
 }
 
+.pesquisa,
+.data,
+.filtros select {
+    min-width: 0;
+    height: 44px;
+    padding: 10px;
+    border: 1px solid #D9E2EA;
+    border-radius: 8px;
+    background-color: white;
+}
+
 .pesquisa {
     display: flex;
     align-items: center;
     width: 40%;
-    height: 44px;
-    border: 1px solid #D9E2EA;
-    border-radius: 8px;
-    padding: 10px;
 }
 
 .pesquisa i {
@@ -211,34 +225,27 @@ header p {
     min-width: 0;
     padding: 10px;
     border: none;
-    outline: none;
     font-size: 14px;
     background-color: white;
+}
+
+.pesquisa input:focus {
+    outline: 2px solid #176B87;
+}
+
+.data,
+.filtros select {
+    color: #526477;
+    font-size: 14px;
 }
 
 .data {
     width: 20%;
-    min-width: 0;
-    height: 44px;
-    padding: 10px;
-    border: 1px solid #D9E2EA;
-    border-radius: 8px;
-    color: #526477;
-    background-color: white;
     font-family: Arial, sans-serif;
-    font-size: 14px;
 }
 
 .filtros select {
     width: 25%;
-    min-width: 0;
-    height: 44px;
-    padding: 10px;
-    border: 1px solid #D9E2EA;
-    border-radius: 8px;
-    color: #526477;
-    background-color: white;
-    font-size: 14px;
 }
 
 .filtrar {
@@ -272,8 +279,7 @@ header p {
 .lista-consultas h2 {
     color: #173B57;
     font-size: 20px;
-    margin-top: 5px;
-    margin-bottom: 25px;
+    margin: 5px 0 25px;
 }
 
 table {
@@ -308,26 +314,6 @@ td {
     text-align: center;
 }
 
-.confirmada {
-    background-color: #E8F5E9;
-    color: #2E7D32;
-}
-
-.agendada {
-    background-color: #E5F3FC;
-    color: #176B87;
-}
-
-.realizada {
-    background-color: #FFF4E5;
-    color: #D97706;
-}
-
-.cancelada {
-    background-color: #FDECEC;
-    color: #DC3545;
-}
-
 /* AÇÕES */
 
 .acoes {
@@ -347,4 +333,112 @@ td {
 
 .acoes .excluir {
     color: #DC3545;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1200px) {
+
+    .indicadores {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+}
+
+@media (max-width: 1100px) {
+
+    .conteudo {
+        padding: 25px;
+    }
+
+    header p {
+        padding-right: 0;
+    }
+
+    .nova-consulta {
+        position: static;
+        display: inline-block;
+        margin-top: 10px;
+    }
+
+    .filtros {
+        flex-wrap: wrap;
+    }
+
+    .pesquisa {
+        width: 100%;
+    }
+
+    .data,
+    .filtros select,
+    .filtrar {
+        flex: 1;
+        width: auto;
+    }
+
+    table {
+        min-width: 800px;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .sidebar {
+        width: 150px;
+        min-width: 150px;
+        padding: 15px;
+    }
+
+    .sidebar h2 {
+        font-size: 18px;
+    }
+
+    .sidebar nav a {
+        font-size: 12px;
+        padding: 10px 5px;
+    }
+
+    .conteudo {
+        padding: 15px;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    .indicadores {
+        grid-template-columns: 1fr;
+    }
+
+    .filtros {
+        flex-direction: column;
+    }
+
+    .data,
+    .filtros select,
+    .filtrar {
+        width: 100%;
+        flex: auto;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    body {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+    }
+
+    .botao-sair {
+        margin-top: 20px;
+    }
+
 }

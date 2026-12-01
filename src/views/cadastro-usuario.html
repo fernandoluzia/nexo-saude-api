@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -5,7 +6,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NEXO Saúde - Cadastro de Usuário</title>
-
     <link rel="stylesheet" href="/css/cadastro-usuario.css">
 </head>
 
@@ -24,9 +24,7 @@
             <a href="configuracoes.html">Configurações</a>
         </nav>
 
-        <button class="botao-sair" id="botao-sair">
-            Sair do sistema
-        </button>
+        <button class="botao-sair" id="botao-sair">Sair do sistema</button>
 
     </aside>
 
@@ -40,6 +38,8 @@
         </header>
 
         <form id="form-usuario">
+
+            <!-- DADOS DO PROFISSIONAL -->
 
             <section class="card">
 
@@ -72,6 +72,8 @@
 
             </section>
 
+            <!-- PERMISSÕES DE ACESSO -->
+
             <section class="card">
 
                 <h2>Permissões de acesso</h2>
@@ -79,32 +81,28 @@
                 <div class="linha">
 
                     <div class="campo">
-
                         <label for="perfil">Perfil de acesso</label>
-
                         <select id="perfil" name="perfil" required>
                             <option value="">Selecione o perfil</option>
                             <option value="Administrador">Administrador</option>
                             <option value="Médico">Médico</option>
                             <option value="Recepcionista">Recepcionista</option>
                         </select>
-
                     </div>
 
                     <div class="campo" id="campo-status" hidden>
-
                         <label for="status">Status</label>
-
                         <select id="status" name="status">
                             <option value="Ativo">Ativo</option>
                             <option value="Inativo">Inativo</option>
                         </select>
-
                     </div>
 
                 </div>
 
             </section>
+
+            <!-- SENHA DE ACESSO -->
 
             <section class="card" id="dados-senha">
 
@@ -130,11 +128,11 @@
 
             </section>
 
+            <!-- BOTÕES -->
+
             <div class="botoes">
 
-                <a class="cancelar" href="usuarios.html">
-                    Cancelar
-                </a>
+                <a class="cancelar" href="usuarios.html">Cancelar</a>
 
                 <button type="submit" class="cadastrar" id="cadastrar">
                     Cadastrar usuário
@@ -152,7 +150,3 @@
 </body>
 
 </html>
-
-
-
-

@@ -1,0 +1,236 @@
+﻿
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXO Saúde - Exames</title>
+    <link rel="stylesheet" href="/css/Anamnese.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <h2>NEXO Saúde</h2>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="pacientes.html">Pacientes</a>
+            <a href="consultas.html">Consultas</a>
+            <a class="ativo" href="anamnese.html">Atendimentos</a>
+            <a href="usuarios.html">Usuários</a>
+            <a href="configuracoes.html">Configurações</a>
+        </nav>
+    </aside>
+
+    <main class="conteudo-principal">
+
+        <header class="topo">
+            <input type="search" placeholder="Buscar paciente, prontuário ou CPF...">
+
+            <div class="medico">
+                <strong>Dr. Rafael Silva</strong>
+                <span>Cardiologia | CRM-SP 198.320</span>
+            </div>
+        </header>
+
+        <section class="paciente">
+
+            <div class="informacoes-paciente">
+                <h3>Mariana Silveira Costa</h3>
+                <p>42 anos • Feminino</p>
+
+                <div class="dados-paciente">
+                    <p>Prontuário: 0001241</p>
+                    <p>Convênio: Unimed</p>
+                </div>
+            </div>
+
+            <div class="botoes-paciente">
+                <button>Histórico Ambulatorial</button>
+                <button>Linha do Tempo</button>
+            </div>
+
+        </section>
+
+        <div class="abas">
+            <a href="anamnese.html">Anamnese</a>
+            <a href="exame-fisico.html">Exame Físico</a>
+            <a href="diagnostico.html">Diagnóstico</a>
+            <a href="prescricao.html">Prescrição</a>
+            <a class="ativa" href="exames.html">Exames</a>
+            <a href="evolucao.html">Evolução</a>
+            <a href="anexos.html">Anexos</a>
+        </div>
+
+        <div class="area-clinica">
+
+            <section class="formulario-anamnese">
+
+                <h2>Pedidos de Exames</h2>
+                <p>Solicitação, acompanhamento e controle de exames complementares.</p>
+
+                <div class="secao-exame">
+
+                    <h3>Solicitar Novo Exame</h3>
+
+                    <div class="sinais-vitais">
+
+                        <div class="campo-anamnese">
+                            <p>Nome do exame</p>
+                            <input type="text" placeholder="Ex.: Hemograma completo">
+                        </div>
+
+                        <div class="campo-anamnese">
+                            <p>Tipo de exame</p>
+                            <input type="text" placeholder="Laboratorial, imagem...">
+                        </div>
+
+                        <div class="campo-anamnese">
+                            <p>Indicação clínica</p>
+                            <input type="text" placeholder="Motivo da solicitação...">
+                        </div>
+
+                        <div class="campo-anamnese">
+                            <p>Prioridade</p>
+                            <input type="text" placeholder="Rotina ou urgente">
+                        </div>
+
+                        <div class="campo-anamnese">
+                            <p>Convênio / Autorização</p>
+                            <input type="text" placeholder="Número da guia">
+                        </div>
+
+                        <div class="campo-anamnese">
+                            <p>Data prevista</p>
+                            <input type="date">
+                        </div>
+
+                    </div>
+
+                    <div class="acoes-exame">
+                        <button class="botao-salvar">Adicionar Exame</button>
+                    </div>
+
+                </div>
+
+                <div class="secao-exame">
+
+                    <h3>Exames Solicitados</h3>
+
+                    <div class="sistema-exame">
+                        <h3>Hemograma completo</h3>
+                        <p>Tipo: Laboratorial</p>
+                        <p>Indicação clínica: Avaliação geral</p>
+                        <p>Prioridade: Rotina</p>
+                        <p>Status: Solicitado</p>
+
+                        <div class="acoes-exame">
+                            <button class="botao-limpar">Editar</button>
+                            <button class="botao-limpar">Excluir</button>
+                        </div>
+                    </div>
+
+                    <div class="sistema-exame">
+                        <h3>Creatinina</h3>
+                        <p>Tipo: Laboratorial</p>
+                        <p>Indicação clínica: Avaliação da função renal</p>
+                        <p>Prioridade: Rotina</p>
+                        <p>Status: Solicitado</p>
+
+                        <div class="acoes-exame">
+                            <button class="botao-limpar">Editar</button>
+                            <button class="botao-limpar">Excluir</button>
+                        </div>
+                    </div>
+
+                    <div class="sistema-exame">
+                        <h3>Eletrocardiograma (ECG)</h3>
+                        <p>Tipo: Exame cardiológico</p>
+                        <p>Indicação clínica: Avaliação cardiológica</p>
+                        <p>Prioridade: Rotina</p>
+                        <p>Status: Solicitado</p>
+
+                        <div class="acoes-exame">
+                            <button class="botao-limpar">Editar</button>
+                            <button class="botao-limpar">Excluir</button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="secao-exame">
+
+                    <h3>Observações do Pedido</h3>
+
+                    <div class="campo-anamnese">
+                        <p>Informações adicionais</p>
+                        <input type="text" placeholder="Registre informações sobre os exames...">
+                    </div>
+
+                    <div class="campo-anamnese">
+                        <p>Orientações ao paciente</p>
+                        <input type="text" placeholder="Jejum, preparo e recomendações...">
+                    </div>
+
+                </div>
+
+                <div class="acoes-exame">
+                    <button class="botao-limpar">Limpar</button>
+                    <button class="botao-salvar">Salvar Solicitação</button>
+                </div>
+
+            </section>
+
+            <aside class="coluna-direita">
+
+                <div class="cartao-clinico cartao-alergia">
+                    <h3>
+                        <img src="/assets/warning.svg" alt="Atenção">
+                        Alergias e Reações
+                    </h3>
+                    <p>Penicilina</p>
+                </div>
+
+                <div class="cartao-clinico">
+                    <h3>Hipótese Diagnóstica</h3>
+                    <p>CID-10: I10</p>
+                    <p>Hipertensão essencial (primária)</p>
+                </div>
+
+                <div class="cartao-clinico">
+                    <h3>Prescrição Médica</h3>
+                    <p>Losartana 50 mg</p>
+                    <p>Anlodipino 5 mg</p>
+                </div>
+
+                <div class="cartao-clinico">
+                    <h3>Pedidos de Exames</h3>
+                    <p>Hemograma completo</p>
+                    <p>Creatinina</p>
+                    <p>Eletrocardiograma (ECG)</p>
+                </div>
+
+                <div class="cartao-clinico cartao-anatomia">
+
+                    <h3>Visualização Anatômica</h3>
+                    <p>Modelo anatômico para apoio à avaliação clínica.</p>
+
+                    <div class="visualizacao-corpo">
+                        <video src="/assets/gif.mp4" autoplay loop muted playsinline></video>
+                    </div>
+
+                    <button>Explorar anatomia</button>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

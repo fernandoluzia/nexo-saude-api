@@ -1,3 +1,6 @@
+
+/* CONFIGURAÇÕES GERAIS */
+
 * {
     margin: 0;
     padding: 0;
@@ -7,14 +10,14 @@
 body {
     font-family: Arial, sans-serif;
     background-color: white;
-    color: #173b57;
+    color: #173B57;
 }
 
 a {
     text-decoration: none;
 }
 
-/* Cabecalho */
+/* CABEÇALHO */
 
 .cabecalho {
     height: 80px;
@@ -22,7 +25,7 @@ a {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid #E2E8F0;
 }
 
 .cabecalho h2 {
@@ -37,24 +40,28 @@ a {
 }
 
 .menu a {
-    color: #176b87;
-    border: 1px solid #176b87;
+    color: #176B87;
+    border: 1px solid #176B87;
     border-radius: 6px;
     padding: 12px 30px;
 }
 
-/* Conteudo */
+.menu a:hover {
+    background-color: #EAF3F8;
+}
+
+/* CONTEÚDO */
 
 .container {
     display: flex;
     min-height: calc(100vh - 80px);
 }
 
-/* Lado esquerdo */
+/* LADO ESQUERDO */
 
 .apresentacao {
     width: 40%;
-    background-color: #173b57;
+    background-color: #173B57;
     color: white;
     padding: 80px 60px;
 }
@@ -62,7 +69,7 @@ a {
 .subtitulo {
     font-size: 11px;
     letter-spacing: 2px;
-    color: #b9d5e2;
+    color: #B9D5E2;
 }
 
 .apresentacao h1 {
@@ -75,7 +82,7 @@ a {
 .apresentacao p {
     font-size: 17px;
     line-height: 28px;
-    color: #d5e5ef;
+    color: #D5E5EF;
 }
 
 .beneficios {
@@ -92,13 +99,14 @@ a {
 .assinatura {
     margin-top: 150px;
     font-size: 13px;
-    color: #b9d5e2;
+    color: #B9D5E2;
 }
 
-/* Lado direito */
+/* LADO DIREITO */
 
 .cadastro {
     width: 60%;
+    min-width: 0;
     padding: 45px 80px;
 }
 
@@ -118,13 +126,14 @@ form h3 {
     margin-bottom: 20px;
 }
 
-/* Formulario */
+/* FORMULÁRIO */
 
 .campo {
+    flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     margin-bottom: 18px;
-    width: 100%;
 }
 
 .campo label {
@@ -136,10 +145,17 @@ form h3 {
     width: 100%;
     height: 44px;
     padding: 12px;
-    border: 1px solid #cbd5e1;
+    border: 1px solid #CBD5E1;
     border-radius: 6px;
-    background-color: #f5f7fa;
+    background-color: #F5F7FA;
+    color: #173B57;
+    font-family: Arial, sans-serif;
     font-size: 14px;
+}
+
+.campo input:focus {
+    outline: 2px solid #176B87;
+    border-color: #176B87;
 }
 
 .linha {
@@ -149,7 +165,7 @@ form h3 {
 
 hr {
     border: none;
-    border-top: 1px solid #e2e8f0;
+    border-top: 1px solid #E2E8F0;
     margin: 12px 0 25px;
 }
 
@@ -162,12 +178,12 @@ hr {
     margin: 10px 0 25px;
 }
 
-/* Botoes */
+/* BOTÕES */
 
 .botao {
     width: 100%;
     height: 46px;
-    background-color: #176b87;
+    background-color: #176B87;
     color: white;
     border: none;
     border-radius: 6px;
@@ -177,7 +193,7 @@ hr {
 }
 
 .botao:hover {
-    background-color: #12566d;
+    background-color: #12566D;
 }
 
 .voltar {
@@ -189,5 +205,83 @@ hr {
 }
 
 .voltar:hover {
-    color: #176b87;
+    color: #176B87;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1100px) {
+
+    .cabecalho {
+        padding: 0 30px;
+    }
+
+    .apresentacao {
+        padding: 50px 30px;
+    }
+
+    .apresentacao h1 {
+        font-size: 36px;
+    }
+
+    .cadastro {
+        padding: 40px 30px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .container {
+        flex-direction: column;
+    }
+
+    .apresentacao,
+    .cadastro {
+        width: 100%;
+        padding: 30px;
+    }
+
+    .assinatura {
+        margin-top: 30px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .cabecalho {
+        padding: 0 15px;
+    }
+
+    .cabecalho h2 {
+        font-size: 20px;
+    }
+
+    .menu span {
+        display: none;
+    }
+
+    .menu a {
+        padding: 10px 20px;
+    }
+
+    .apresentacao,
+    .cadastro {
+        padding: 25px 15px;
+    }
+
+    .apresentacao h1 {
+        font-size: 28px;
+    }
+
+    .cadastro h1 {
+        font-size: 26px;
+    }
+
+    .linha {
+        flex-direction: column;
+        gap: 0;
+    }
+
 }
