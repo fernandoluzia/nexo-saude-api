@@ -1,5 +1,4 @@
-﻿
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
@@ -13,6 +12,7 @@
 
 <body>
 
+    <!-- MENU LATERAL -->
     <aside class="sidebar">
 
         <h2>NEXO Saúde</h2>
@@ -28,41 +28,45 @@
 
     </aside>
 
+    <!-- CONTEUDO PRINCIPAL -->
     <main class="conteudo-principal">
 
+        <!-- CABECALHO -->
         <header class="topo">
 
             <input type="search" placeholder="Buscar paciente, prontuário ou CPF...">
 
             <div class="medico">
-                <strong>Dr. Rafael Silva</strong>
-                <span>Cardiologia | CRM-SP 198.320</span>
+                <strong id="nome-medico">Carregando...</strong>
+                <span id="dados-medico"></span>
             </div>
 
         </header>
 
+        <!-- INFORMACOES DO PACIENTE -->
         <section class="paciente">
 
             <div class="informacoes-paciente">
 
-                <h3>Mariana Silveira Costa</h3>
+                <h3 id="nome-paciente">Carregando paciente...</h3>
 
-                <p>42 anos • Feminino</p>
+                <p id="dados-paciente"></p>
 
                 <div class="dados-paciente">
-                    <p>Prontuário: 0001241</p>
-                    <p>Convênio: Unimed</p>
+                    <p id="prontuario-paciente">Prontuário: --</p>
+                    <p id="convenio-paciente">Convênio: --</p>
                 </div>
 
             </div>
 
             <div class="botoes-paciente">
-                <button>Histórico Ambulatorial</button>
-                <button>Linha do Tempo</button>
+                <button type="button">Histórico Ambulatorial</button>
+                <button type="button">Linha do Tempo</button>
             </div>
 
         </section>
 
+        <!-- ABAS DO PRONTUARIO -->
         <div class="abas">
 
             <a class="ativa" href="anamnese.html">Anamnese</a>
@@ -75,90 +79,137 @@
 
         </div>
 
+        <!-- AREA CLINICA -->
         <div class="area-clinica">
 
+            <!-- FORMULARIO DE ANAMNESE -->
             <section class="formulario-anamnese">
 
                 <h2>Anamnese Clínica Estruturada</h2>
 
                 <p>Registro das informações clínicas do paciente.</p>
 
+                <!-- QUEIXA PRINCIPAL -->
                 <div class="campo-anamnese">
 
                     <p>Queixa Principal (QP)</p>
 
-                    <textarea rows="3" placeholder="Descreva a queixa principal..."></textarea>
+                    <textarea
+                        id="queixa_principal"
+                        rows="3"
+                        placeholder="Descreva a queixa principal..."
+                        required></textarea>
 
                 </div>
 
+                <!-- DURACAO DOS SINTOMAS -->
                 <div class="campo-anamnese">
 
                     <p>Duração dos sintomas</p>
 
-                    <input type="text" placeholder="Ex.: 3 dias, 2 semanas...">
+                    <input
+                        id="duracao"
+                        type="text"
+                        maxlength="100"
+                        placeholder="Ex.: 3 dias, 2 semanas...">
 
                 </div>
 
+                <!-- HISTORIA DA DOENCA ATUAL -->
                 <div class="campo-anamnese">
 
                     <p>História da Doença Atual (HDA)</p>
 
-                    <textarea rows="4" placeholder="Início, evolução e características dos sintomas..."></textarea>
+                    <textarea
+                        id="historia_doenca_atual"
+                        rows="4"
+                        placeholder="Início, evolução e características dos sintomas..."></textarea>
 
                 </div>
 
+                <!-- ANTECEDENTES PESSOAIS -->
                 <div class="campo-anamnese">
 
                     <p>Antecedentes Pessoais Patológicos (APP)</p>
 
-                    <textarea rows="3" placeholder="Doenças, cirurgias e internações..."></textarea>
+                    <textarea
+                        id="antecedentes_pessoais"
+                        rows="3"
+                        placeholder="Doenças, cirurgias e internações..."></textarea>
 
                 </div>
 
+                <!-- ANTECEDENTES FAMILIARES -->
                 <div class="campo-anamnese">
 
                     <p>Antecedentes Familiares (AF)</p>
 
-                    <textarea rows="3" placeholder="Histórico de doenças na família..."></textarea>
+                    <textarea
+                        id="antecedentes_familiares"
+                        rows="3"
+                        placeholder="Histórico de doenças na família..."></textarea>
 
                 </div>
 
+                <!-- HABITOS DE VIDA -->
                 <div class="campo-anamnese">
 
                     <p>Hábitos de Vida (HV)</p>
 
-                    <textarea rows="3" placeholder="Alimentação, exercícios, tabagismo..."></textarea>
+                    <textarea
+                        id="habitos_vida"
+                        rows="3"
+                        placeholder="Alimentação, exercícios, tabagismo..."></textarea>
 
                 </div>
 
+                <!-- REVISAO DE SISTEMAS -->
                 <div class="campo-anamnese">
 
                     <p>Revisão de Sistemas (RSDA)</p>
 
-                    <textarea rows="4" placeholder="Sintomas relacionados aos sistemas..."></textarea>
+                    <textarea
+                        id="revisao_sistemas"
+                        rows="4"
+                        placeholder="Sintomas relacionados aos sistemas..."></textarea>
 
                 </div>
 
+                <!-- OBSERVACOES -->
                 <div class="campo-anamnese">
 
                     <p>Observações / Impressão Inicial</p>
 
-                    <textarea rows="3" placeholder="Observações clínicas importantes..."></textarea>
+                    <textarea
+                        id="observacoes"
+                        rows="3"
+                        placeholder="Observações clínicas importantes..."></textarea>
 
                 </div>
 
+                <!-- BOTOES DO FORMULARIO -->
                 <div class="acoes-exame">
 
-                    <button class="botao-limpar">Limpar</button>
+                    <button
+                        id="botao-limpar"
+                        class="botao-limpar"
+                        type="button"
+                        disabled>Limpar</button>
 
-                    <button class="botao-salvar">Salvar Anamnese</button>
+                    <button
+                        id="botao-salvar"
+                        class="botao-salvar"
+                        type="button"
+                        disabled>Salvar Anamnese</button>
 
                 </div>
 
             </section>
 
+            <!-- COLUNA DE INFORMACOES CLINICAS -->
             <aside class="coluna-direita">
 
+                <!-- ALERGIAS -->
                 <div class="cartao-clinico cartao-alergia">
 
                     <h3>
@@ -166,42 +217,38 @@
                         Alergias e Reações
                     </h3>
 
-                    <p>Penicilina</p>
+                    <p id="alergias-paciente">Informações ainda não carregadas.</p>
 
                 </div>
 
+                <!-- DIAGNOSTICO -->
                 <div class="cartao-clinico">
 
                     <h3>Hipótese Diagnóstica</h3>
 
-                    <p>CID-10: I10</p>
-
-                    <p>Hipertensão essencial (primária)</p>
+                    <p id="diagnostico-paciente">Informações ainda não carregadas.</p>
 
                 </div>
 
+                <!-- PRESCRICAO -->
                 <div class="cartao-clinico">
 
                     <h3>Prescrição Médica</h3>
 
-                    <p>Losartana 50 mg</p>
-
-                    <p>Anlodipino 5 mg</p>
+                    <p id="prescricao-paciente">Informações ainda não carregadas.</p>
 
                 </div>
 
+                <!-- EXAMES -->
                 <div class="cartao-clinico">
 
                     <h3>Pedidos de Exames</h3>
 
-                    <p>Hemograma completo</p>
-
-                    <p>Creatinina</p>
-
-                    <p>Eletrocardiograma (ECG)</p>
+                    <p id="exames-paciente">Informações ainda não carregadas.</p>
 
                 </div>
 
+                <!-- VISUALIZACAO ANATOMICA -->
                 <div class="cartao-clinico cartao-anatomia">
 
                     <h3>Visualização Anatômica</h3>
@@ -214,7 +261,7 @@
 
                     </div>
 
-                    <button>Explorar anatomia</button>
+                    <button type="button">Explorar anatomia</button>
 
                 </div>
 
@@ -223,6 +270,9 @@
         </div>
 
     </main>
+
+    <!-- JAVASCRIPT DA ANAMNESE -->
+    <script src="/js/anamnese.js"></script>
 
 </body>
 
