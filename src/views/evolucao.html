@@ -7,6 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NEXO Saúde - Evolução</title>
     <link rel="stylesheet" href="/css/Anamnese.css">
+    <script src="/js/evolucao.js" defer></script>
 </head>
 
 <body>
@@ -30,20 +31,20 @@
             <input type="search" placeholder="Buscar paciente, prontuário ou CPF...">
 
             <div class="medico">
-                <strong>Dr. Rafael Silva</strong>
-                <span>Cardiologia | CRM-SP 198.320</span>
+                <strong id="nome-medico">Carregando...</strong>
+                <span id="dados-medico"></span>
             </div>
         </header>
 
         <section class="paciente">
 
             <div class="informacoes-paciente">
-                <h3>Mariana Silveira Costa</h3>
-                <p>42 anos • Feminino</p>
+                <h3 id="nome-paciente">Carregando paciente...</h3>
+                <p id="dados-paciente"></p>
 
                 <div class="dados-paciente">
-                    <p>Prontuário: 0001241</p>
-                    <p>Convênio: Unimed</p>
+                    <p id="prontuario-paciente"></p>
+                    <p id="convenio-paciente"></p>
                 </div>
             </div>
 
@@ -79,17 +80,17 @@
 
                         <div class="campo-anamnese">
                             <p>Data do atendimento</p>
-                            <input type="date">
+                            <input type="date" id="data_atendimento" readonly>
                         </div>
 
                         <div class="campo-anamnese">
                             <p>Horário</p>
-                            <input type="time">
+                            <input type="time" id="horario" readonly>
                         </div>
 
                         <div class="campo-anamnese">
                             <p>Tipo de atendimento</p>
-                            <input type="text" placeholder="Consulta, retorno...">
+                            <input type="text" id="tipo_atendimento" placeholder="Consulta, retorno..." readonly>
                         </div>
 
                     </div>
@@ -102,22 +103,22 @@
 
                     <div class="campo-anamnese">
                         <p>Estado clínico atual</p>
-                        <input type="text" placeholder="Descreva o estado atual do paciente...">
+                        <input type="text" id="estado_clinico" placeholder="Descreva o estado atual do paciente..." readonly>
                     </div>
 
                     <div class="campo-anamnese">
                         <p>Evolução dos sintomas</p>
-                        <input type="text" placeholder="Informe as alterações desde a última consulta...">
+                        <input type="text" id="evolucao_sintomas" placeholder="Informe as alterações desde a última consulta..." readonly>
                     </div>
 
                     <div class="campo-anamnese">
                         <p>Resposta ao tratamento</p>
-                        <input type="text" placeholder="Descreva a resposta ao tratamento realizado...">
+                        <input type="text" id="resposta_tratamento" placeholder="Descreva a resposta ao tratamento realizado..." readonly>
                     </div>
 
                     <div class="campo-anamnese">
                         <p>Intercorrências</p>
-                        <input type="text" placeholder="Informe possíveis intercorrências...">
+                        <input type="text" id="intercorrencias" placeholder="Informe possíveis intercorrências..." readonly>
                     </div>
 
                 </div>
@@ -128,12 +129,12 @@
 
                     <div class="campo-anamnese">
                         <p>Resultados apresentados</p>
-                        <input type="text" placeholder="Registre os resultados dos exames...">
+                        <input type="text" id="resultados_exames" placeholder="Registre os resultados dos exames..." readonly>
                     </div>
 
                     <div class="campo-anamnese">
                         <p>Interpretação clínica</p>
-                        <input type="text" placeholder="Informe a avaliação dos resultados...">
+                        <input type="text" id="interpretacao_clinica" placeholder="Informe a avaliação dos resultados..." readonly>
                     </div>
 
                 </div>
@@ -144,17 +145,17 @@
 
                     <div class="campo-anamnese">
                         <p>Conduta adotada</p>
-                        <input type="text" placeholder="Descreva a conduta médica...">
+                        <input type="text" id="conduta_adotada" placeholder="Descreva a conduta médica..." readonly>
                     </div>
 
                     <div class="campo-anamnese">
                         <p>Alterações no tratamento</p>
-                        <input type="text" placeholder="Informe possíveis alterações no tratamento...">
+                        <input type="text" id="alteracoes_tratamento" placeholder="Informe possíveis alterações no tratamento..." readonly>
                     </div>
 
                     <div class="campo-anamnese">
                         <p>Orientações ao paciente</p>
-                        <input type="text" placeholder="Registre as orientações realizadas...">
+                        <input type="text" id="orientacoes_paciente" placeholder="Registre as orientações realizadas..." readonly>
                     </div>
 
                 </div>
@@ -165,17 +166,17 @@
 
                     <div class="campo-anamnese">
                         <p>Plano terapêutico</p>
-                        <input type="text" placeholder="Informe o planejamento do tratamento...">
+                        <input type="text" id="plano_terapeutico" placeholder="Informe o planejamento do tratamento..." readonly>
                     </div>
 
                     <div class="campo-anamnese">
                         <p>Previsão de retorno</p>
-                        <input type="date">
+                        <input type="date" id="previsao_retorno" readonly>
                     </div>
 
                     <div class="campo-anamnese">
                         <p>Observações adicionais</p>
-                        <input type="text" placeholder="Registre informações complementares...">
+                        <input type="text" id="observacoes_adicionais" placeholder="Registre informações complementares..." readonly>
                     </div>
 
                 </div>
@@ -184,31 +185,15 @@
 
                     <h3>Histórico de Evoluções</h3>
 
-                    <div class="sistema-exame">
-                        <h3>25/11/2026 - 09:30</h3>
-                        <p>Dr. Rafael Silva - Cardiologia</p>
-                        <p>Consulta de acompanhamento clínico.</p>
-
-                        <div class="acoes-exame">
-                            <button class="botao-limpar">Visualizar</button>
-                        </div>
-                    </div>
-
-                    <div class="sistema-exame">
-                        <h3>10/11/2026 - 14:00</h3>
-                        <p>Dr. Rafael Silva - Cardiologia</p>
-                        <p>Consulta inicial e avaliação clínica.</p>
-
-                        <div class="acoes-exame">
-                            <button class="botao-limpar">Visualizar</button>
-                        </div>
+                    <div id="lista-evolucoes">
+                        <p>Carregando histórico...</p>
                     </div>
 
                 </div>
 
                 <div class="acoes-exame">
-                    <button class="botao-limpar">Limpar</button>
-                    <button class="botao-salvar">Salvar Evolução</button>
+                    <button class="botao-limpar" id="botao-limpar" disabled>Limpar</button>
+                    <button class="botao-salvar" id="botao-salvar" disabled>Salvar Evolução</button>
                 </div>
 
             </section>
@@ -220,26 +205,26 @@
                         <img src="/assets/warning.svg" alt="Atenção">
                         Alergias e Reações
                     </h3>
-                    <p>Penicilina</p>
+                    <p>Não informado</p>
                 </div>
 
                 <div class="cartao-clinico">
                     <h3>Hipótese Diagnóstica</h3>
-                    <p>CID-10: I10</p>
-                    <p>Hipertensão essencial (primária)</p>
+                    <p>Não informado</p>
+
                 </div>
 
                 <div class="cartao-clinico">
                     <h3>Prescrição Médica</h3>
-                    <p>Losartana 50 mg</p>
-                    <p>Anlodipino 5 mg</p>
+                    <p>Consulte a aba Prescrição</p>
+
                 </div>
 
                 <div class="cartao-clinico">
                     <h3>Pedidos de Exames</h3>
-                    <p>Hemograma completo</p>
-                    <p>Creatinina</p>
-                    <p>Eletrocardiograma (ECG)</p>
+                    <p>Consulte a aba Exames</p>
+
+
                 </div>
 
                 <div class="cartao-clinico cartao-anatomia">

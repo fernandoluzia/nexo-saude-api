@@ -7,6 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NEXO Saúde - Exames</title>
     <link rel="stylesheet" href="/css/Anamnese.css">
+    <script src="/js/exames.js" defer></script>
 </head>
 
 <body>
@@ -30,20 +31,20 @@
             <input type="search" placeholder="Buscar paciente, prontuário ou CPF...">
 
             <div class="medico">
-                <strong>Dr. Rafael Silva</strong>
-                <span>Cardiologia | CRM-SP 198.320</span>
+                <strong id="nome-medico">Carregando...</strong>
+                <span id="dados-medico"></span>
             </div>
         </header>
 
         <section class="paciente">
 
             <div class="informacoes-paciente">
-                <h3>Mariana Silveira Costa</h3>
-                <p>42 anos • Feminino</p>
+                <h3 id="nome-paciente">Carregando paciente...</h3>
+                <p id="dados-paciente"></p>
 
                 <div class="dados-paciente">
-                    <p>Prontuário: 0001241</p>
-                    <p>Convênio: Unimed</p>
+                    <p id="prontuario-paciente">Paciente: --</p>
+                    <p id="convenio-paciente">Convênio: --</p>
                 </div>
             </div>
 
@@ -79,38 +80,53 @@
 
                         <div class="campo-anamnese">
                             <p>Nome do exame</p>
-                            <input type="text" placeholder="Ex.: Hemograma completo">
+                            <input id="nome_exame" type="text" maxlength="200" placeholder="Ex.: Hemograma completo" readonly>
                         </div>
 
                         <div class="campo-anamnese">
                             <p>Tipo de exame</p>
-                            <input type="text" placeholder="Laboratorial, imagem...">
+                            <input id="tipo_exame" type="text" maxlength="100" placeholder="Laboratorial, imagem..." readonly>
                         </div>
 
                         <div class="campo-anamnese">
                             <p>Indicação clínica</p>
-                            <input type="text" placeholder="Motivo da solicitação...">
+                            <input id="indicacao_clinica" type="text" placeholder="Motivo da solicitação..." readonly>
                         </div>
 
                         <div class="campo-anamnese">
                             <p>Prioridade</p>
-                            <input type="text" placeholder="Rotina ou urgente">
+                            <input id="prioridade" type="text" value="Rotina" placeholder="Rotina ou Urgente" readonly>
                         </div>
 
                         <div class="campo-anamnese">
                             <p>Convênio / Autorização</p>
-                            <input type="text" placeholder="Número da guia">
+                            <input id="convenio_autorizacao" type="text" maxlength="150" placeholder="Número da guia" readonly>
                         </div>
 
                         <div class="campo-anamnese">
                             <p>Data prevista</p>
-                            <input type="date">
+                            <input id="data_prevista" type="date" readonly>
+                        </div>
+
+                        <div class="campo-anamnese">
+                            <p>Status do exame</p>
+                            <input id="status" type="text" value="Solicitado" readonly>
+                        </div>
+
+                        <div class="campo-anamnese">
+                            <p>Resultado</p>
+                            <input id="resultado" type="text" placeholder="Resultado do exame..." readonly>
+                        </div>
+
+                        <div class="campo-anamnese">
+                            <p>Laudo</p>
+                            <input id="laudo" type="text" placeholder="Informações do laudo..." readonly>
                         </div>
 
                     </div>
 
                     <div class="acoes-exame">
-                        <button class="botao-salvar">Adicionar Exame</button>
+                        <button id="botao-adicionar" class="botao-salvar" disabled>Adicionar Exame</button>
                     </div>
 
                 </div>
@@ -119,43 +135,8 @@
 
                     <h3>Exames Solicitados</h3>
 
-                    <div class="sistema-exame">
-                        <h3>Hemograma completo</h3>
-                        <p>Tipo: Laboratorial</p>
-                        <p>Indicação clínica: Avaliação geral</p>
-                        <p>Prioridade: Rotina</p>
-                        <p>Status: Solicitado</p>
-
-                        <div class="acoes-exame">
-                            <button class="botao-limpar">Editar</button>
-                            <button class="botao-limpar">Excluir</button>
-                        </div>
-                    </div>
-
-                    <div class="sistema-exame">
-                        <h3>Creatinina</h3>
-                        <p>Tipo: Laboratorial</p>
-                        <p>Indicação clínica: Avaliação da função renal</p>
-                        <p>Prioridade: Rotina</p>
-                        <p>Status: Solicitado</p>
-
-                        <div class="acoes-exame">
-                            <button class="botao-limpar">Editar</button>
-                            <button class="botao-limpar">Excluir</button>
-                        </div>
-                    </div>
-
-                    <div class="sistema-exame">
-                        <h3>Eletrocardiograma (ECG)</h3>
-                        <p>Tipo: Exame cardiológico</p>
-                        <p>Indicação clínica: Avaliação cardiológica</p>
-                        <p>Prioridade: Rotina</p>
-                        <p>Status: Solicitado</p>
-
-                        <div class="acoes-exame">
-                            <button class="botao-limpar">Editar</button>
-                            <button class="botao-limpar">Excluir</button>
-                        </div>
+                    <div id="lista-exames">
+                        <p>Carregando exames...</p>
                     </div>
 
                 </div>
@@ -166,19 +147,19 @@
 
                     <div class="campo-anamnese">
                         <p>Informações adicionais</p>
-                        <input type="text" placeholder="Registre informações sobre os exames...">
+                        <input id="observacoes" type="text" placeholder="Registre informações sobre os exames..." readonly>
                     </div>
 
                     <div class="campo-anamnese">
                         <p>Orientações ao paciente</p>
-                        <input type="text" placeholder="Jejum, preparo e recomendações...">
+                        <input id="orientacoes_paciente" type="text" placeholder="Jejum, preparo e recomendações..." readonly>
                     </div>
 
                 </div>
 
                 <div class="acoes-exame">
-                    <button class="botao-limpar">Limpar</button>
-                    <button class="botao-salvar">Salvar Solicitação</button>
+                    <button id="botao-limpar" class="botao-limpar" disabled>Limpar</button>
+                    <button id="botao-salvar" class="botao-salvar" disabled>Salvar Solicitação</button>
                 </div>
 
             </section>
@@ -190,26 +171,26 @@
                         <img src="/assets/warning.svg" alt="Atenção">
                         Alergias e Reações
                     </h3>
-                    <p>Penicilina</p>
+                    <p>Informações ainda não carregadas.</p>
                 </div>
 
                 <div class="cartao-clinico">
                     <h3>Hipótese Diagnóstica</h3>
-                    <p>CID-10: I10</p>
-                    <p>Hipertensão essencial (primária)</p>
+                    <p>Informações ainda não carregadas.</p>
+
                 </div>
 
                 <div class="cartao-clinico">
                     <h3>Prescrição Médica</h3>
-                    <p>Losartana 50 mg</p>
-                    <p>Anlodipino 5 mg</p>
+                    <p>Informações ainda não carregadas.</p>
+
                 </div>
 
                 <div class="cartao-clinico">
                     <h3>Pedidos de Exames</h3>
-                    <p>Hemograma completo</p>
-                    <p>Creatinina</p>
-                    <p>Eletrocardiograma (ECG)</p>
+                    <div id="resumo-exames"><p>Carregando exames...</p></div>
+
+
                 </div>
 
                 <div class="cartao-clinico cartao-anatomia">

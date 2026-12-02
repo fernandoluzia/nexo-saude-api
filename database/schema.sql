@@ -147,6 +147,38 @@ CREATE TABLE `empresas` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
+-- Table structure for table `evolucao`
+--
+
+DROP TABLE IF EXISTS `evolucao`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `evolucao` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `atendimento_id` int(11) NOT NULL,
+  `data_atendimento` date DEFAULT NULL,
+  `horario` time DEFAULT NULL,
+  `tipo_atendimento` varchar(100) DEFAULT NULL,
+  `estado_clinico` text DEFAULT NULL,
+  `evolucao_sintomas` text DEFAULT NULL,
+  `resposta_tratamento` text DEFAULT NULL,
+  `intercorrencias` text DEFAULT NULL,
+  `resultados_exames` text DEFAULT NULL,
+  `interpretacao_clinica` text DEFAULT NULL,
+  `conduta_adotada` text DEFAULT NULL,
+  `alteracoes_tratamento` text DEFAULT NULL,
+  `orientacoes_paciente` text DEFAULT NULL,
+  `plano_terapeutico` text DEFAULT NULL,
+  `previsao_retorno` date DEFAULT NULL,
+  `observacoes_adicionais` text DEFAULT NULL,
+  `data_registro` datetime DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `atendimento_id` (`atendimento_id`),
+  CONSTRAINT `evolucao_ibfk_1` FOREIGN KEY (`atendimento_id`) REFERENCES `atendimentos` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
 -- Table structure for table `exame_fisico`
 --
 
@@ -178,6 +210,31 @@ CREATE TABLE `exame_fisico` (
   UNIQUE KEY `atendimento_id` (`atendimento_id`),
   CONSTRAINT `exame_fisico_ibfk_1` FOREIGN KEY (`atendimento_id`) REFERENCES `atendimentos` (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `itens_exames`
+--
+
+DROP TABLE IF EXISTS `itens_exames`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `itens_exames` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `pedido_id` int(11) NOT NULL,
+  `nome_exame` varchar(200) NOT NULL,
+  `tipo_exame` varchar(100) DEFAULT NULL,
+  `indicacao_clinica` text DEFAULT NULL,
+  `prioridade` varchar(50) DEFAULT NULL,
+  `convenio_autorizacao` varchar(150) DEFAULT NULL,
+  `data_prevista` date DEFAULT NULL,
+  `status` varchar(50) DEFAULT 'Solicitado',
+  `resultado` text DEFAULT NULL,
+  `laudo` text DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `pedido_id` (`pedido_id`),
+  CONSTRAINT `itens_exames_ibfk_1` FOREIGN KEY (`pedido_id`) REFERENCES `pedidos_exames` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -215,7 +272,26 @@ CREATE TABLE `pacientes` (
   UNIQUE KEY `cpf` (`cpf`),
   KEY `empresa_id` (`empresa_id`),
   CONSTRAINT `pacientes_ibfk_1` FOREIGN KEY (`empresa_id`) REFERENCES `empresas` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `pedidos_exames`
+--
+
+DROP TABLE IF EXISTS `pedidos_exames`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `pedidos_exames` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `atendimento_id` int(11) NOT NULL,
+  `observacoes` text DEFAULT NULL,
+  `orientacoes_paciente` text DEFAULT NULL,
+  `data_registro` datetime DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `atendimento_id` (`atendimento_id`),
+  CONSTRAINT `pedidos_exames_ibfk_1` FOREIGN KEY (`atendimento_id`) REFERENCES `atendimentos` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -295,4 +371,4 @@ CREATE TABLE `usuarios` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-02 17:00:42
+-- Dump completed on 2026-12-02 19:48:14
