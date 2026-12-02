@@ -10,6 +10,7 @@ const rotasExameFisico = require('./src/routes/exame-fisico');
 const rotasDiagnostico = require('./src/routes/diagnostico');
 const rotasPrescricao = require('./src/routes/prescricao');
 const rotasExames = require('./src/routes/exames');
+const rotasEvolucao = require('./src/routes/evolucao');
 const { rotasLogin, sessoes } = require('./src/routes/login');
 const servirArquivos = require('./src/utils/arquivos');
 
@@ -106,6 +107,7 @@ const servidor = http.createServer(async (requisicao, resposta) => {
         if (await rotasDiagnostico(requisicao, resposta)) return;
         if (await rotasPrescricao(requisicao, resposta)) return;
         if (await rotasExames(requisicao, resposta)) return;
+        if (await rotasEvolucao(requisicao, resposta)) return;
         if (await servirArquivos(requisicao, resposta)) return;
 
         resposta.writeHead(404, {

@@ -147,6 +147,38 @@ CREATE TABLE `empresas` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
+-- Table structure for table `evolucao`
+--
+
+DROP TABLE IF EXISTS `evolucao`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `evolucao` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `atendimento_id` int(11) NOT NULL,
+  `data_atendimento` date DEFAULT NULL,
+  `horario` time DEFAULT NULL,
+  `tipo_atendimento` varchar(100) DEFAULT NULL,
+  `estado_clinico` text DEFAULT NULL,
+  `evolucao_sintomas` text DEFAULT NULL,
+  `resposta_tratamento` text DEFAULT NULL,
+  `intercorrencias` text DEFAULT NULL,
+  `resultados_exames` text DEFAULT NULL,
+  `interpretacao_clinica` text DEFAULT NULL,
+  `conduta_adotada` text DEFAULT NULL,
+  `alteracoes_tratamento` text DEFAULT NULL,
+  `orientacoes_paciente` text DEFAULT NULL,
+  `plano_terapeutico` text DEFAULT NULL,
+  `previsao_retorno` date DEFAULT NULL,
+  `observacoes_adicionais` text DEFAULT NULL,
+  `data_registro` datetime DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `atendimento_id` (`atendimento_id`),
+  CONSTRAINT `evolucao_ibfk_1` FOREIGN KEY (`atendimento_id`) REFERENCES `atendimentos` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
 -- Table structure for table `exame_fisico`
 --
 
@@ -339,4 +371,4 @@ CREATE TABLE `usuarios` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-02 19:15:40
+-- Dump completed on 2026-12-02 19:48:14
