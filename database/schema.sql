@@ -1,72 +1,194 @@
-﻿CREATE DATABASE IF NOT EXISTS nexo_saude;
+-- MariaDB dump 10.19  Distrib 10.4.32-MariaDB, for Win64 (AMD64)
+--
+-- Host: localhost    Database: nexo_saude
+-- ------------------------------------------------------
+-- Server version	10.4.32-MariaDB
 
-USE nexo_saude;
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 
-CREATE TABLE IF NOT EXISTS pacientes (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    nome VARCHAR(150) NOT NULL,
-    telefone VARCHAR(20) NOT NULL,
-    servico VARCHAR(100),
-    cpf VARCHAR(14) UNIQUE,
-    convenio VARCHAR(100),
-    status VARCHAR(20) DEFAULT 'Ativo',
-    data_nascimento DATE,
-    email VARCHAR(150),
-    endereco VARCHAR(255),
-    data_cadastro TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    sexo VARCHAR(20),
-    cep VARCHAR(9),
-    rua VARCHAR(150),
-    numero VARCHAR(20),
-    complemento VARCHAR(100),
-    bairro VARCHAR(100),
-    cidade VARCHAR(100),
-    estado VARCHAR(2),
-    nome_emergencia VARCHAR(150),
-    parentesco VARCHAR(50),
-    telefone_emergencia VARCHAR(20)
-);
--- Tabela de empresas
+--
+-- Current Database: `nexo_saude`
+--
 
-CREATE TABLE IF NOT EXISTS empresas (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    nome VARCHAR(150) NOT NULL,
-    cnpj VARCHAR(14) NOT NULL UNIQUE,
-    telefone VARCHAR(20) NOT NULL,
-    email VARCHAR(150) NOT NULL,
-    status VARCHAR(20) DEFAULT 'Ativo',
-    data_cadastro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
+CREATE DATABASE /*!32312 IF NOT EXISTS*/ `nexo_saude` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci */;
 
--- Tabela de usuarios
+USE `nexo_saude`;
 
-CREATE TABLE IF NOT EXISTS usuarios (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    empresa_id INT NOT NULL,
-    nome VARCHAR(150) NOT NULL,
-    cpf VARCHAR(11) NOT NULL,
-    email VARCHAR(150) NOT NULL UNIQUE,
-    senha VARCHAR(255) NOT NULL,
-    perfil VARCHAR(30) NOT NULL,
-    status VARCHAR(20) DEFAULT 'Ativo',
-    data_cadastro TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+--
+-- Table structure for table `anamnese`
+--
 
-    FOREIGN KEY (empresa_id) REFERENCES empresas(id),
-    UNIQUE (empresa_id, cpf)
-);
-CREATE TABLE IF NOT EXISTS consultas (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    empresa_id INT NOT NULL,
-    paciente_id INT NOT NULL,
-    medico_id INT NOT NULL,
-    data_consulta DATE NOT NULL,
-    horario TIME NOT NULL,
-    tipo VARCHAR(50),
-    status VARCHAR(20) DEFAULT 'Agendada',
-    observacoes TEXT,
-    data_cadastro TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+DROP TABLE IF EXISTS `anamnese`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `anamnese` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `atendimento_id` int(11) NOT NULL,
+  `queixa_principal` text DEFAULT NULL,
+  `duracao` varchar(100) DEFAULT NULL,
+  `historia_doenca_atual` text DEFAULT NULL,
+  `antecedentes_pessoais` text DEFAULT NULL,
+  `antecedentes_familiares` text DEFAULT NULL,
+  `habitos_vida` text DEFAULT NULL,
+  `revisao_sistemas` text DEFAULT NULL,
+  `observacoes` text DEFAULT NULL,
+  `data_registro` datetime DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `atendimento_id` (`atendimento_id`),
+  CONSTRAINT `anamnese_ibfk_1` FOREIGN KEY (`atendimento_id`) REFERENCES `atendimentos` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-    FOREIGN KEY (empresa_id) REFERENCES empresas(id),
-    FOREIGN KEY (paciente_id) REFERENCES pacientes(id),
-    FOREIGN KEY (medico_id) REFERENCES usuarios(id)
-);
+--
+-- Table structure for table `atendimentos`
+--
+
+DROP TABLE IF EXISTS `atendimentos`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `atendimentos` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `paciente_id` int(11) NOT NULL,
+  `usuario_id` int(11) NOT NULL,
+  `empresa_id` int(11) NOT NULL,
+  `data_atendimento` datetime DEFAULT current_timestamp(),
+  `status` varchar(20) DEFAULT 'Em andamento',
+  PRIMARY KEY (`id`),
+  KEY `paciente_id` (`paciente_id`),
+  KEY `usuario_id` (`usuario_id`),
+  KEY `empresa_id` (`empresa_id`),
+  CONSTRAINT `atendimentos_ibfk_1` FOREIGN KEY (`paciente_id`) REFERENCES `pacientes` (`id`),
+  CONSTRAINT `atendimentos_ibfk_2` FOREIGN KEY (`usuario_id`) REFERENCES `usuarios` (`id`),
+  CONSTRAINT `atendimentos_ibfk_3` FOREIGN KEY (`empresa_id`) REFERENCES `empresas` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `consultas`
+--
+
+DROP TABLE IF EXISTS `consultas`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `consultas` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `empresa_id` int(11) NOT NULL,
+  `paciente_id` int(11) NOT NULL,
+  `medico_id` int(11) NOT NULL,
+  `data_consulta` date NOT NULL,
+  `horario` time NOT NULL,
+  `tipo` varchar(50) DEFAULT NULL,
+  `status` varchar(20) DEFAULT 'Agendada',
+  `observacoes` text DEFAULT NULL,
+  `data_cadastro` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  KEY `empresa_id` (`empresa_id`),
+  KEY `paciente_id` (`paciente_id`),
+  KEY `medico_id` (`medico_id`),
+  CONSTRAINT `consultas_ibfk_1` FOREIGN KEY (`empresa_id`) REFERENCES `empresas` (`id`),
+  CONSTRAINT `consultas_ibfk_2` FOREIGN KEY (`paciente_id`) REFERENCES `pacientes` (`id`),
+  CONSTRAINT `consultas_ibfk_3` FOREIGN KEY (`medico_id`) REFERENCES `usuarios` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `empresas`
+--
+
+DROP TABLE IF EXISTS `empresas`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `empresas` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `nome` varchar(150) NOT NULL,
+  `cnpj` varchar(14) NOT NULL,
+  `telefone` varchar(20) NOT NULL,
+  `email` varchar(150) NOT NULL,
+  `status` varchar(20) DEFAULT 'Ativo',
+  `data_cadastro` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `cnpj` (`cnpj`)
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `pacientes`
+--
+
+DROP TABLE IF EXISTS `pacientes`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `pacientes` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `nome` varchar(150) NOT NULL,
+  `telefone` varchar(20) NOT NULL,
+  `servico` varchar(100) DEFAULT NULL,
+  `cpf` varchar(14) DEFAULT NULL,
+  `convenio` varchar(100) DEFAULT NULL,
+  `status` varchar(20) DEFAULT 'Ativo',
+  `data_nascimento` date DEFAULT NULL,
+  `email` varchar(150) DEFAULT NULL,
+  `endereco` varchar(255) DEFAULT NULL,
+  `data_cadastro` timestamp NOT NULL DEFAULT current_timestamp(),
+  `sexo` varchar(20) DEFAULT NULL,
+  `cep` varchar(9) DEFAULT NULL,
+  `rua` varchar(150) DEFAULT NULL,
+  `numero` varchar(20) DEFAULT NULL,
+  `complemento` varchar(100) DEFAULT NULL,
+  `bairro` varchar(100) DEFAULT NULL,
+  `cidade` varchar(100) DEFAULT NULL,
+  `estado` varchar(2) DEFAULT NULL,
+  `nome_emergencia` varchar(150) DEFAULT NULL,
+  `parentesco` varchar(50) DEFAULT NULL,
+  `telefone_emergencia` varchar(20) DEFAULT NULL,
+  `empresa_id` int(11) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `cpf` (`cpf`),
+  KEY `empresa_id` (`empresa_id`),
+  CONSTRAINT `pacientes_ibfk_1` FOREIGN KEY (`empresa_id`) REFERENCES `empresas` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `usuarios`
+--
+
+DROP TABLE IF EXISTS `usuarios`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `usuarios` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `empresa_id` int(11) NOT NULL,
+  `nome` varchar(150) NOT NULL,
+  `cpf` varchar(11) NOT NULL,
+  `email` varchar(150) NOT NULL,
+  `senha` varchar(255) NOT NULL,
+  `perfil` varchar(30) NOT NULL,
+  `status` varchar(20) DEFAULT 'Ativo',
+  `data_cadastro` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `email` (`email`),
+  UNIQUE KEY `empresa_id` (`empresa_id`,`cpf`),
+  CONSTRAINT `usuarios_ibfk_1` FOREIGN KEY (`empresa_id`) REFERENCES `empresas` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+
+-- Dump completed on 2026-12-01 21:16:54
