@@ -1,12 +1,12 @@
-const mysql = require('mysql2');
+﻿const mysql = require('mysql2');
 
-// Configuração da conexão com o phpMyAdmin / MySQL local
+// Configuracao da conexao com o banco de dados
 const pool = mysql.createPool({
-    host: 'localhost',
-    port: 3307,
-    user: 'root',      // usuário padrão do XAMPP/WAMP
-    password: '',      // senha padrão (em branco no XAMPP)
-    database: 'nexo_saude',
+    host: process.env.DB_HOST || 'localhost',
+    port: Number(process.env.DB_PORT) || 3306,
+    user: process.env.DB_USER || 'root',
+    password: process.env.DB_PASSWORD || '',
+    database: process.env.DB_NAME || 'nexo_saude',
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0

@@ -1,4 +1,5 @@
-﻿const http = require('node:http');
+require('dotenv').config();
+const http = require('node:http');
 const rotasPacientes = require('./src/routes/pacientes');
 const rotasEmpresas = require('./src/routes/empresas');
 const rotasUsuarios = require('./src/routes/usuarios');
@@ -7,6 +8,7 @@ const rotasAtendimentos = require('./src/routes/atendimentos');
 const rotasAnamnese = require('./src/routes/anamnese');
 const rotasExameFisico = require('./src/routes/exame-fisico');
 const rotasDiagnostico = require('./src/routes/diagnostico');
+const rotasPrescricao = require('./src/routes/prescricao');
 const { rotasLogin, sessoes } = require('./src/routes/login');
 const servirArquivos = require('./src/utils/arquivos');
 
@@ -101,6 +103,7 @@ const servidor = http.createServer(async (requisicao, resposta) => {
         if (await rotasAnamnese(requisicao, resposta)) return;
         if (await rotasExameFisico(requisicao, resposta)) return;
         if (await rotasDiagnostico(requisicao, resposta)) return;
+        if (await rotasPrescricao(requisicao, resposta)) return;
         if (await servirArquivos(requisicao, resposta)) return;
 
         resposta.writeHead(404, {
@@ -126,8 +129,10 @@ const servidor = http.createServer(async (requisicao, resposta) => {
 });
 
 // Iniciar servidor
-servidor.listen(3000, '127.0.0.1', () => {
+const porta = Number(process.env.PORT) || 3000;
 
-    console.log('Servidor NEXO Saude rodando na porta 3000');
+servidor.listen(porta, '0.0.0.0', () => {
+
+    console.log('Servidor NEXO Saude rodando na porta ' + porta);
 
 });
