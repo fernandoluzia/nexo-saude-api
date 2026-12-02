@@ -7,6 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NEXO Saúde - Anexos</title>
     <link rel="stylesheet" href="/css/Anamnese.css">
+    <script src="/js/anexos.js" defer></script>
 </head>
 
 <body>
@@ -30,20 +31,20 @@
             <input type="search" placeholder="Buscar paciente, prontuário ou CPF...">
 
             <div class="medico">
-                <strong>Dr. Rafael Silva</strong>
-                <span>Cardiologia | CRM-SP 198.320</span>
+                <strong id="nome-medico">Carregando...</strong>
+                <span id="dados-medico"></span>
             </div>
         </header>
 
         <section class="paciente">
 
             <div class="informacoes-paciente">
-                <h3>Mariana Silveira Costa</h3>
-                <p>42 anos • Feminino</p>
+                <h3 id="nome-paciente">Carregando...</h3>
+                <p id="dados-paciente"></p>
 
                 <div class="dados-paciente">
-                    <p>Prontuário: 0001241</p>
-                    <p>Convênio: Unimed</p>
+                    <p id="prontuario-paciente"></p>
+                    <p id="convenio-paciente"></p>
                 </div>
             </div>
 
@@ -77,32 +78,32 @@
 
                     <div class="campo-anamnese">
                         <p>Nome do documento</p>
-                        <input type="text" placeholder="Informe o nome do documento...">
+                        <input type="text" id="nome_documento" placeholder="Informe o nome do documento..." maxlength="200" readonly>
                     </div>
 
                     <div class="campo-anamnese">
                         <p>Tipo de documento</p>
-                        <input type="text" placeholder="Exame, laudo, relatório, atestado...">
+                        <input type="text" id="tipo_documento" placeholder="Exame, laudo, relatório, atestado..." maxlength="100" readonly>
                     </div>
 
                     <div class="campo-anamnese">
                         <p>Data do documento</p>
-                        <input type="date">
+                        <input type="date" id="data_documento" readonly>
                     </div>
 
                     <div class="campo-anamnese">
                         <p>Selecionar arquivo</p>
-                        <input type="file" accept=".pdf,.jpg,.jpeg,.png">
+                        <input type="file" id="arquivo" accept=".pdf,.jpg,.jpeg,.png" disabled>
                     </div>
 
                     <div class="campo-anamnese">
                         <p>Descrição do documento</p>
-                        <input type="text" placeholder="Informe uma descrição do arquivo...">
+                        <input type="text" id="descricao" placeholder="Informe uma descrição do arquivo..." maxlength="10000" readonly>
                     </div>
 
                     <div class="acoes-exame">
-                        <button class="botao-limpar">Limpar</button>
-                        <button class="botao-salvar">Adicionar Anexo</button>
+                        <button class="botao-limpar" id="botao-limpar" disabled>Limpar</button>
+                        <button class="botao-salvar" id="botao-adicionar" disabled>Adicionar Anexo</button>
                     </div>
 
                 </div>
@@ -112,53 +113,11 @@
                     <h3>Documentos Anexados</h3>
 
                     <div class="campo-anamnese">
-                        <input type="search" placeholder="Buscar documento...">
+                        <input type="search" id="buscar-documento" placeholder="Buscar documento...">
                     </div>
 
-                    <div class="secao-exame">
-
-                        <div class="sistema-exame">
-                            <h3>Hemograma Completo</h3>
-                            <p>Tipo: Resultado de exame</p>
-                            <p>Arquivo: hemograma.pdf</p>
-                            <p>Data: 25/11/2026</p>
-                            <p>Responsável: Dr. Rafael Silva</p>
-
-                            <div class="acoes-exame">
-                                <button class="botao-limpar">Visualizar</button>
-                                <button class="botao-limpar">Baixar</button>
-                                <button class="botao-limpar">Excluir</button>
-                            </div>
-                        </div>
-
-                        <div class="sistema-exame">
-                            <h3>Eletrocardiograma</h3>
-                            <p>Tipo: Exame cardiológico</p>
-                            <p>Arquivo: eletrocardiograma.pdf</p>
-                            <p>Data: 25/11/2026</p>
-                            <p>Responsável: Dr. Rafael Silva</p>
-
-                            <div class="acoes-exame">
-                                <button class="botao-limpar">Visualizar</button>
-                                <button class="botao-limpar">Baixar</button>
-                                <button class="botao-limpar">Excluir</button>
-                            </div>
-                        </div>
-
-                        <div class="sistema-exame">
-                            <h3>Relatório Médico</h3>
-                            <p>Tipo: Relatório clínico</p>
-                            <p>Arquivo: relatorio-medico.pdf</p>
-                            <p>Data: 10/11/2026</p>
-                            <p>Responsável: Dr. Rafael Silva</p>
-
-                            <div class="acoes-exame">
-                                <button class="botao-limpar">Visualizar</button>
-                                <button class="botao-limpar">Baixar</button>
-                                <button class="botao-limpar">Excluir</button>
-                            </div>
-                        </div>
-
+                    <div class="secao-exame" id="lista-anexos">
+                        <p>Carregando documentos...</p>
                     </div>
 
                 </div>
@@ -172,26 +131,26 @@
                         <img src="/assets/warning.svg" alt="Atenção">
                         Alergias e Reações
                     </h3>
-                    <p>Penicilina</p>
+                    <p>Não informado</p>
                 </div>
 
                 <div class="cartao-clinico">
                     <h3>Hipótese Diagnóstica</h3>
-                    <p>CID-10: I10</p>
-                    <p>Hipertensão essencial (primária)</p>
+                    <p>CID-10: Não informado</p>
+                    <p>Diagnóstico não carregado</p>
                 </div>
 
                 <div class="cartao-clinico">
                     <h3>Prescrição Médica</h3>
-                    <p>Losartana 50 mg</p>
-                    <p>Anlodipino 5 mg</p>
+                    <p>Prescrição não carregada</p>
+
                 </div>
 
                 <div class="cartao-clinico">
                     <h3>Pedidos de Exames</h3>
-                    <p>Hemograma completo</p>
-                    <p>Creatinina</p>
-                    <p>Eletrocardiograma (ECG)</p>
+                    <p>Exames não carregados</p>
+
+
                 </div>
 
                 <div class="cartao-clinico cartao-anatomia">

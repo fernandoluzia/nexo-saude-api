@@ -49,6 +49,34 @@ CREATE TABLE `anamnese` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
+-- Table structure for table `anexos`
+--
+
+DROP TABLE IF EXISTS `anexos`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `anexos` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `atendimento_id` int(11) NOT NULL,
+  `usuario_id` int(11) NOT NULL,
+  `nome_documento` varchar(200) NOT NULL,
+  `tipo_documento` varchar(100) DEFAULT NULL,
+  `data_documento` date DEFAULT NULL,
+  `nome_arquivo` varchar(255) NOT NULL,
+  `tipo_arquivo` varchar(100) NOT NULL,
+  `tamanho_arquivo` int(11) NOT NULL,
+  `arquivo` mediumblob NOT NULL,
+  `descricao` text DEFAULT NULL,
+  `data_registro` datetime DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  KEY `atendimento_id` (`atendimento_id`),
+  KEY `usuario_id` (`usuario_id`),
+  CONSTRAINT `anexos_ibfk_1` FOREIGN KEY (`atendimento_id`) REFERENCES `atendimentos` (`id`),
+  CONSTRAINT `anexos_ibfk_2` FOREIGN KEY (`usuario_id`) REFERENCES `usuarios` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
 -- Table structure for table `atendimentos`
 --
 
@@ -371,4 +399,4 @@ CREATE TABLE `usuarios` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-02 19:48:14
+-- Dump completed on 2026-12-02 20:08:19
