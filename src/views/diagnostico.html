@@ -7,6 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NEXO Saúde - Diagnóstico</title>
     <link rel="stylesheet" href="/css/Anamnese.css">
+    <script src="/js/diagnostico.js" defer></script>
 </head>
 
 <body>
@@ -30,20 +31,20 @@
             <input type="search" placeholder="Buscar paciente, prontuário ou CPF...">
 
             <div class="medico">
-                <strong>Dr. Rafael Silva</strong>
-                <span>Cardiologia | CRM-SP 198.320</span>
+                <strong id="nome-medico">Carregando...</strong>
+                <span id="dados-medico"></span>
             </div>
         </header>
 
         <section class="paciente">
 
             <div class="informacoes-paciente">
-                <h3>Mariana Silveira Costa</h3>
-                <p>42 anos • Feminino</p>
+                <h3 id="nome-paciente">Carregando...</h3>
+                <p id="dados-paciente"></p>
 
                 <div class="dados-paciente">
-                    <p>Prontuário: 0001241</p>
-                    <p>Convênio: Unimed</p>
+                    <p id="prontuario-paciente"></p>
+                    <p id="convenio-paciente"></p>
                 </div>
             </div>
 
@@ -77,12 +78,12 @@
 
                     <div class="campo-anamnese">
                         <p>Hipótese inicial</p>
-                        <input type="text" placeholder="Informe a hipótese diagnóstica...">
+                        <input type="text" id="hipotese_diagnostica" placeholder="Informe a hipótese diagnóstica..." readonly>
                     </div>
 
                     <div class="campo-anamnese">
                         <p>Código CID-10</p>
-                        <input type="text" placeholder="Ex.: I10">
+                        <input type="text" id="cid_hipotese" placeholder="Ex.: I10" maxlength="20" readonly>
                     </div>
 
                 </div>
@@ -93,17 +94,17 @@
 
                     <div class="campo-anamnese">
                         <p>Diagnóstico</p>
-                        <input type="text" placeholder="Informe o diagnóstico principal...">
+                        <input type="text" id="diagnostico_principal" placeholder="Informe o diagnóstico principal..." readonly>
                     </div>
 
                     <div class="campo-anamnese">
                         <p>Código CID-10</p>
-                        <input type="text" placeholder="Informe o código do diagnóstico...">
+                        <input type="text" id="cid_principal" placeholder="Informe o código do diagnóstico..." maxlength="20" readonly>
                     </div>
 
                     <div class="campo-anamnese">
                         <p>Situação do diagnóstico</p>
-                        <input type="text" placeholder="Suspeito, confirmado ou em investigação...">
+                        <input type="text" id="situacao_diagnostico" placeholder="Suspeito, confirmado ou em investigação..." maxlength="100" readonly>
                     </div>
 
                 </div>
@@ -114,12 +115,12 @@
 
                     <div class="campo-anamnese">
                         <p>Diagnósticos associados</p>
-                        <input type="text" placeholder="Informe outros diagnósticos...">
+                        <input type="text" id="diagnosticos_secundarios" placeholder="Informe outros diagnósticos..." readonly>
                     </div>
 
                     <div class="campo-anamnese">
                         <p>Códigos CID-10</p>
-                        <input type="text" placeholder="Informe os códigos correspondentes...">
+                        <input type="text" id="cid_secundarios" placeholder="Informe os códigos correspondentes..." readonly>
                     </div>
 
                 </div>
@@ -130,7 +131,7 @@
 
                     <div class="campo-anamnese">
                         <p>Possíveis diagnósticos</p>
-                        <input type="text" placeholder="Informe outras possibilidades diagnósticas...">
+                        <input type="text" id="diagnosticos_diferenciais" placeholder="Informe outras possibilidades diagnósticas..." readonly>
                     </div>
 
                 </div>
@@ -141,14 +142,14 @@
 
                     <div class="campo-anamnese">
                         <p>Considerações médicas</p>
-                        <input type="text" placeholder="Registre informações relevantes...">
+                        <input type="text" id="observacoes_clinicas" placeholder="Registre informações relevantes..." readonly>
                     </div>
 
                 </div>
 
                 <div class="acoes-exame">
-                    <button class="botao-limpar">Limpar</button>
-                    <button class="botao-salvar">Salvar Diagnóstico</button>
+                    <button class="botao-limpar" id="botao-limpar" disabled>Limpar</button>
+                    <button class="botao-salvar" id="botao-salvar" disabled>Salvar Diagnóstico</button>
                 </div>
 
             </section>
@@ -160,26 +161,26 @@
                         <img src="/assets/warning.svg" alt="Atenção">
                         Alergias e Reações
                     </h3>
-                    <p>Penicilina</p>
+                    <p>Informações indisponíveis</p>
                 </div>
 
                 <div class="cartao-clinico">
                     <h3>Hipótese Diagnóstica</h3>
-                    <p>CID-10: I10</p>
-                    <p>Hipertensão essencial (primária)</p>
+                    <p>Informações indisponíveis</p>
+
                 </div>
 
                 <div class="cartao-clinico">
                     <h3>Prescrição Médica</h3>
-                    <p>Losartana 50 mg</p>
-                    <p>Anlodipino 5 mg</p>
+                    <p>Informações indisponíveis</p>
+
                 </div>
 
                 <div class="cartao-clinico">
                     <h3>Pedidos de Exames</h3>
-                    <p>Hemograma completo</p>
-                    <p>Creatinina</p>
-                    <p>Eletrocardiograma (ECG)</p>
+                    <p>Informações indisponíveis</p>
+
+
                 </div>
 
                 <div class="cartao-clinico cartao-anatomia">

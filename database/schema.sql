@@ -101,6 +101,32 @@ CREATE TABLE `consultas` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
+-- Table structure for table `diagnostico`
+--
+
+DROP TABLE IF EXISTS `diagnostico`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `diagnostico` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `atendimento_id` int(11) NOT NULL,
+  `hipotese_diagnostica` text DEFAULT NULL,
+  `cid_hipotese` varchar(20) DEFAULT NULL,
+  `diagnostico_principal` text DEFAULT NULL,
+  `cid_principal` varchar(20) DEFAULT NULL,
+  `situacao_diagnostico` varchar(100) DEFAULT NULL,
+  `diagnosticos_secundarios` text DEFAULT NULL,
+  `cid_secundarios` text DEFAULT NULL,
+  `diagnosticos_diferenciais` text DEFAULT NULL,
+  `observacoes_clinicas` text DEFAULT NULL,
+  `data_registro` datetime DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `atendimento_id` (`atendimento_id`),
+  CONSTRAINT `diagnostico_ibfk_1` FOREIGN KEY (`atendimento_id`) REFERENCES `atendimentos` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
 -- Table structure for table `empresas`
 --
 
@@ -225,4 +251,4 @@ CREATE TABLE `usuarios` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-02 16:01:50
+-- Dump completed on 2026-12-02 16:28:16
