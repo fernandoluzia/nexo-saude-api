@@ -1,5 +1,4 @@
-﻿
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
@@ -7,10 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NEXO Saúde - Exame Físico</title>
     <link rel="stylesheet" href="/css/Anamnese.css">
+    <script src="/js/exame-fisico.js" defer></script>
 </head>
 
 <body>
 
+    <!-- Menu lateral -->
     <aside class="sidebar">
         <h2>NEXO Saúde</h2>
 
@@ -24,26 +25,29 @@
         </nav>
     </aside>
 
+    <!-- Conteudo principal -->
     <main class="conteudo-principal">
 
+        <!-- Cabecalho -->
         <header class="topo">
             <input type="search" placeholder="Buscar paciente, prontuário ou CPF...">
 
             <div class="medico">
-                <strong>Dr. Rafael Silva</strong>
-                <span>Cardiologia | CRM-SP 198.320</span>
+                <strong id="nome-medico">Carregando...</strong>
+                <span id="dados-medico"></span>
             </div>
         </header>
 
+        <!-- Informacoes do paciente -->
         <section class="paciente">
 
             <div class="informacoes-paciente">
-                <h3>Mariana Silveira Costa</h3>
-                <p>42 anos • Feminino</p>
+                <h3 id="nome-paciente">Carregando paciente...</h3>
+                <p id="dados-paciente"></p>
 
                 <div class="dados-paciente">
-                    <p>Prontuário: 0001241</p>
-                    <p>Convênio: Unimed</p>
+                    <p id="prontuario-paciente">Paciente: --</p>
+                    <p id="convenio-paciente">Convênio: --</p>
                 </div>
             </div>
 
@@ -54,6 +58,7 @@
 
         </section>
 
+        <!-- Abas do prontuario -->
         <div class="abas">
             <a href="anamnese.html">Anamnese</a>
             <a class="ativa" href="exame-fisico.html">Exame Físico</a>
@@ -64,6 +69,7 @@
             <a href="anexos.html">Anexos</a>
         </div>
 
+        <!-- Area clinica -->
         <div class="area-clinica">
 
             <section class="formulario-anamnese">
@@ -71,6 +77,7 @@
                 <h2>Exame Físico</h2>
                 <p>Registro dos sinais vitais e avaliação física do paciente.</p>
 
+                <!-- Sinais vitais -->
                 <div class="secao-exame">
 
                     <h3>Sinais Vitais</h3>
@@ -79,38 +86,39 @@
 
                         <div class="campo-anamnese">
                             <p>Temperatura</p>
-                            <input type="text" placeholder="°C">
+                            <input type="text" id="temperatura" placeholder="°C" maxlength="20" readonly>
                         </div>
 
                         <div class="campo-anamnese">
                             <p>Frequência Cardíaca</p>
-                            <input type="text" placeholder="bpm">
+                            <input type="text" id="frequencia_cardiaca" placeholder="bpm" maxlength="20" readonly>
                         </div>
 
                         <div class="campo-anamnese">
                             <p>Frequência Respiratória</p>
-                            <input type="text" placeholder="irpm">
+                            <input type="text" id="frequencia_respiratoria" placeholder="irpm" maxlength="20" readonly>
                         </div>
 
                         <div class="campo-anamnese">
                             <p>Pressão Arterial</p>
-                            <input type="text" placeholder="mmHg">
+                            <input type="text" id="pressao_arterial" placeholder="mmHg" maxlength="20" readonly>
                         </div>
 
                         <div class="campo-anamnese">
                             <p>Saturação de Oxigênio</p>
-                            <input type="text" placeholder="%">
+                            <input type="text" id="saturacao_oxigenio" placeholder="%" maxlength="20" readonly>
                         </div>
 
                         <div class="campo-anamnese">
                             <p>Peso</p>
-                            <input type="text" placeholder="kg">
+                            <input type="text" id="peso" placeholder="kg" maxlength="20" readonly>
                         </div>
 
                     </div>
 
                 </div>
 
+                <!-- Avaliacao geral -->
                 <div class="secao-exame">
 
                     <h3>Avaliação Geral</h3>
@@ -119,76 +127,80 @@
 
                         <div class="campo-anamnese">
                             <p>Estado Geral</p>
-                            <input type="text" placeholder="Estado do paciente">
+                            <input type="text" id="estado_geral" placeholder="Estado do paciente" maxlength="100" readonly>
                         </div>
 
                         <div class="campo-anamnese">
                             <p>Hidratação</p>
-                            <input type="text" placeholder="Estado de hidratação">
+                            <input type="text" id="hidratacao" placeholder="Estado de hidratação" maxlength="100" readonly>
                         </div>
 
                         <div class="campo-anamnese">
                             <p>Cor da Pele</p>
-                            <input type="text" placeholder="Coloração da pele">
+                            <input type="text" id="cor_pele" placeholder="Coloração da pele" maxlength="100" readonly>
                         </div>
 
                         <div class="campo-anamnese">
                             <p>Temperatura da Pele</p>
-                            <input type="text" placeholder="Temperatura da pele">
+                            <input type="text" id="temperatura_pele" placeholder="Temperatura da pele" maxlength="100" readonly>
                         </div>
 
                         <div class="campo-anamnese">
                             <p>Tônus Muscular</p>
-                            <input type="text" placeholder="Tônus muscular">
+                            <input type="text" id="tonus_muscular" placeholder="Tônus muscular" maxlength="100" readonly>
                         </div>
 
                         <div class="campo-anamnese">
                             <p>Estado Nutricional</p>
-                            <input type="text" placeholder="Estado nutricional">
+                            <input type="text" id="estado_nutricional" placeholder="Estado nutricional" maxlength="100" readonly>
                         </div>
 
                     </div>
 
                 </div>
 
+                <!-- Exame por sistemas -->
                 <div class="secao-exame">
 
                     <h3>Exame por Sistemas</h3>
 
                     <div class="sistema-exame">
                         <p>Cardiovascular</p>
-                        <input type="text" placeholder="Descreva a avaliação cardiovascular...">
+                        <input type="text" id="cardiovascular" placeholder="Descreva a avaliação cardiovascular..." readonly>
                     </div>
 
                     <div class="sistema-exame">
                         <p>Respiratório</p>
-                        <input type="text" placeholder="Descreva a avaliação respiratória...">
+                        <input type="text" id="respiratorio" placeholder="Descreva a avaliação respiratória..." readonly>
                     </div>
 
                     <div class="sistema-exame">
                         <p>Abdominal</p>
-                        <input type="text" placeholder="Descreva a avaliação abdominal...">
+                        <input type="text" id="abdominal" placeholder="Descreva a avaliação abdominal..." readonly>
                     </div>
 
                     <div class="sistema-exame">
                         <p>Neurológico</p>
-                        <input type="text" placeholder="Descreva a avaliação neurológica...">
+                        <input type="text" id="neurologico" placeholder="Descreva a avaliação neurológica..." readonly>
                     </div>
 
                 </div>
 
+                <!-- Observacoes clinicas -->
                 <div class="campo-anamnese">
                     <p>Observações Clínicas</p>
-                    <input type="text" placeholder="Registre outras informações relevantes...">
+                    <input type="text" id="observacoes_clinicas" placeholder="Registre outras informações relevantes..." readonly>
                 </div>
 
+                <!-- Botoes do formulario -->
                 <div class="acoes-exame">
-                    <button class="botao-limpar">Limpar</button>
-                    <button class="botao-salvar">Salvar Exame Físico</button>
+                    <button class="botao-limpar" id="botao-limpar" disabled>Limpar</button>
+                    <button class="botao-salvar" id="botao-salvar" disabled>Salvar Exame Físico</button>
                 </div>
 
             </section>
 
+            <!-- Coluna lateral clinica -->
             <aside class="coluna-direita">
 
                 <div class="cartao-clinico cartao-alergia">
@@ -196,28 +208,25 @@
                         <img src="/assets/warning.svg" alt="Atenção">
                         Alergias e Reações
                     </h3>
-                    <p>Penicilina</p>
+                    <p>Informações indisponíveis</p>
                 </div>
 
                 <div class="cartao-clinico">
                     <h3>Hipótese Diagnóstica</h3>
-                    <p>CID-10: I10</p>
-                    <p>Hipertensão essencial (primária)</p>
+                    <p>Informações indisponíveis</p>
                 </div>
 
                 <div class="cartao-clinico">
                     <h3>Prescrição Médica</h3>
-                    <p>Losartana 50 mg</p>
-                    <p>Anlodipino 5 mg</p>
+                    <p>Informações indisponíveis</p>
                 </div>
 
                 <div class="cartao-clinico">
                     <h3>Pedidos de Exames</h3>
-                    <p>Hemograma completo</p>
-                    <p>Creatinina</p>
-                    <p>Eletrocardiograma (ECG)</p>
+                    <p>Informações indisponíveis</p>
                 </div>
 
+                <!-- Visualizacao anatomica -->
                 <div class="cartao-clinico cartao-anatomia">
 
                     <h3>Visualização Anatômica</h3>

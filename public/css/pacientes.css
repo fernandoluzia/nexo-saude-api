@@ -1,4 +1,3 @@
-
 * {
     box-sizing: border-box;
 }
@@ -222,6 +221,29 @@ td {
 
 .botao-excluir:hover {
     background-color: #F5CCCC;
+}
+
+/* BOTÃO ATENDER */
+
+.botao-atender {
+    background-color: #176B87;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin-left: 8px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.botao-atender:hover {
+    background-color: #145A72;
+}
+
+.botao-atender:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 /* RESPONSIVIDADE */

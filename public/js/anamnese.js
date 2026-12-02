@@ -25,6 +25,24 @@ const campos = [
     'observacoes'
 ];
 
+// Configurar as abas do prontuario
+function configurarAbas() {
+
+    if (!Number.isInteger(atendimentoId) || atendimentoId <= 0) {
+
+        return;
+    }
+
+    const abas = document.querySelectorAll('.abas a');
+
+    for (const aba of abas) {
+
+        const endereco = aba.getAttribute('href');
+
+        aba.href = endereco + '?id=' + atendimentoId;
+    }
+}
+
 // Bloquear ou liberar os campos da anamnese
 function bloquearCampos(bloquear) {
 
@@ -112,6 +130,7 @@ async function carregarAtendimento() {
 function calcularIdade(dataNascimento) {
 
     if (!dataNascimento) {
+
         return 'Idade nao informada';
     }
 
@@ -119,6 +138,7 @@ function calcularIdade(dataNascimento) {
     const hoje = new Date();
 
     if (isNaN(nascimento.getTime()) || nascimento > hoje) {
+
         return 'Idade invalida';
     }
 
@@ -374,6 +394,8 @@ botaoLimpar.addEventListener('click', limparAnamnese);
 async function iniciarPagina() {
 
     bloquearCampos(true);
+
+    configurarAbas();
 
     await carregarMedico();
 

@@ -69,7 +69,7 @@ CREATE TABLE `atendimentos` (
   CONSTRAINT `atendimentos_ibfk_1` FOREIGN KEY (`paciente_id`) REFERENCES `pacientes` (`id`),
   CONSTRAINT `atendimentos_ibfk_2` FOREIGN KEY (`usuario_id`) REFERENCES `usuarios` (`id`),
   CONSTRAINT `atendimentos_ibfk_3` FOREIGN KEY (`empresa_id`) REFERENCES `empresas` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -118,6 +118,40 @@ CREATE TABLE `empresas` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `cnpj` (`cnpj`)
 ) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `exame_fisico`
+--
+
+DROP TABLE IF EXISTS `exame_fisico`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `exame_fisico` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `atendimento_id` int(11) NOT NULL,
+  `temperatura` varchar(20) DEFAULT NULL,
+  `frequencia_cardiaca` varchar(20) DEFAULT NULL,
+  `frequencia_respiratoria` varchar(20) DEFAULT NULL,
+  `pressao_arterial` varchar(20) DEFAULT NULL,
+  `saturacao_oxigenio` varchar(20) DEFAULT NULL,
+  `peso` varchar(20) DEFAULT NULL,
+  `estado_geral` varchar(100) DEFAULT NULL,
+  `hidratacao` varchar(100) DEFAULT NULL,
+  `cor_pele` varchar(100) DEFAULT NULL,
+  `temperatura_pele` varchar(100) DEFAULT NULL,
+  `tonus_muscular` varchar(100) DEFAULT NULL,
+  `estado_nutricional` varchar(100) DEFAULT NULL,
+  `cardiovascular` text DEFAULT NULL,
+  `respiratorio` text DEFAULT NULL,
+  `abdominal` text DEFAULT NULL,
+  `neurologico` text DEFAULT NULL,
+  `observacoes_clinicas` text DEFAULT NULL,
+  `data_registro` datetime DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `atendimento_id` (`atendimento_id`),
+  CONSTRAINT `exame_fisico_ibfk_1` FOREIGN KEY (`atendimento_id`) REFERENCES `atendimentos` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -191,4 +225,4 @@ CREATE TABLE `usuarios` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-01 21:16:54
+-- Dump completed on 2026-12-02 16:01:50
