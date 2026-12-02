@@ -7,6 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NEXO Saúde - Prescrição</title>
     <link rel="stylesheet" href="/css/Anamnese.css">
+    <script src="/js/prescricao.js" defer></script>
 </head>
 
 <body>
@@ -30,20 +31,20 @@
             <input type="search" placeholder="Buscar paciente, prontuário ou CPF...">
 
             <div class="medico">
-                <strong>Dr. Rafael Silva</strong>
-                <span>Cardiologia | CRM-SP 198.320</span>
+                <strong id="nome-medico">Carregando...</strong>
+                <span id="dados-medico"></span>
             </div>
         </header>
 
         <section class="paciente">
 
             <div class="informacoes-paciente">
-                <h3>Mariana Silveira Costa</h3>
-                <p>42 anos • Feminino</p>
+                <h3 id="nome-paciente">Carregando...</h3>
+                <p id="dados-paciente"></p>
 
                 <div class="dados-paciente">
-                    <p>Prontuário: 0001241</p>
-                    <p>Convênio: Unimed</p>
+                    <p id="prontuario-paciente"></p>
+                    <p id="convenio-paciente"></p>
                 </div>
             </div>
 
@@ -77,46 +78,46 @@
 
                     <div class="campo-anamnese">
                         <p>Nome do medicamento</p>
-                        <input type="text" placeholder="Informe o nome do medicamento...">
+                        <input type="text" id="nome_medicamento" maxlength="200" readonly placeholder="Informe o nome do medicamento...">
                     </div>
 
                     <div class="campo-anamnese">
                         <p>Apresentação</p>
-                        <input type="text" placeholder="Comprimido, cápsula, solução...">
+                        <input type="text" id="apresentacao" maxlength="100" readonly placeholder="Comprimido, cápsula, solução...">
                     </div>
 
                     <div class="campo-anamnese">
                         <p>Concentração</p>
-                        <input type="text" placeholder="Informe a concentração...">
+                        <input type="text" id="concentracao" maxlength="100" readonly placeholder="Informe a concentração...">
                     </div>
 
                     <div class="campo-anamnese">
                         <p>Dose</p>
-                        <input type="text" placeholder="Informe a dose por administração...">
+                        <input type="text" id="dose" maxlength="100" readonly placeholder="Informe a dose por administração...">
                     </div>
 
                     <div class="campo-anamnese">
                         <p>Via de administração</p>
-                        <input type="text" placeholder="Oral, intravenosa, intramuscular...">
+                        <input type="text" id="via_administracao" maxlength="100" readonly placeholder="Oral, intravenosa, intramuscular...">
                     </div>
 
                     <div class="campo-anamnese">
                         <p>Frequência</p>
-                        <input type="text" placeholder="Informe a frequência de administração...">
+                        <input type="text" id="frequencia" maxlength="100" readonly placeholder="Informe a frequência de administração...">
                     </div>
 
                     <div class="campo-anamnese">
                         <p>Duração do tratamento</p>
-                        <input type="text" placeholder="Informe a duração do tratamento...">
+                        <input type="text" id="duracao" maxlength="100" readonly placeholder="Informe a duração do tratamento...">
                     </div>
 
                     <div class="campo-anamnese">
                         <p>Quantidade</p>
-                        <input type="text" placeholder="Informe a quantidade prescrita...">
+                        <input type="text" id="quantidade" maxlength="100" readonly placeholder="Informe a quantidade prescrita...">
                     </div>
 
                     <div class="acoes-exame">
-                        <button class="botao-salvar">Adicionar Medicamento</button>
+                        <button id="botao-adicionar" class="botao-salvar" disabled>Adicionar Medicamento</button>
                     </div>
 
                 </div>
@@ -125,24 +126,8 @@
 
                     <h3>Medicamentos Prescritos</h3>
 
-                    <div class="sistema-exame">
-                        <h3>Losartana 50 mg</h3>
-                        <p>Medicamento de exemplo</p>
-
-                        <div class="acoes-exame">
-                            <button class="botao-limpar">Editar</button>
-                            <button class="botao-limpar">Excluir</button>
-                        </div>
-                    </div>
-
-                    <div class="sistema-exame">
-                        <h3>Anlodipino 5 mg</h3>
-                        <p>Medicamento de exemplo</p>
-
-                        <div class="acoes-exame">
-                            <button class="botao-limpar">Editar</button>
-                            <button class="botao-limpar">Excluir</button>
-                        </div>
+                    <div id="lista-medicamentos">
+                        <p>Nenhum medicamento cadastrado.</p>
                     </div>
 
                 </div>
@@ -153,24 +138,24 @@
 
                     <div class="campo-anamnese">
                         <p>Orientações ao paciente</p>
-                        <input type="text" placeholder="Informe as orientações para o tratamento...">
+                        <input type="text" id="orientacoes_paciente" readonly placeholder="Informe as orientações para o tratamento...">
                     </div>
 
                     <div class="campo-anamnese">
                         <p>Cuidados e recomendações</p>
-                        <input type="text" placeholder="Informe os cuidados necessários...">
+                        <input type="text" id="cuidados_recomendacoes" readonly placeholder="Informe os cuidados necessários...">
                     </div>
 
                     <div class="campo-anamnese">
                         <p>Retorno médico</p>
-                        <input type="text" placeholder="Informe o prazo para retorno...">
+                        <input type="text" id="retorno_medico" maxlength="100" readonly placeholder="Informe o prazo para retorno...">
                     </div>
 
                 </div>
 
                 <div class="acoes-exame">
-                    <button class="botao-limpar">Limpar</button>
-                    <button class="botao-salvar">Salvar Prescrição</button>
+                    <button id="botao-limpar" class="botao-limpar" disabled>Limpar</button>
+                    <button id="botao-salvar" class="botao-salvar" disabled>Salvar Prescrição</button>
                 </div>
 
             </section>
@@ -182,26 +167,26 @@
                         <img src="/assets/warning.svg" alt="Atenção">
                         Alergias e Reações
                     </h3>
-                    <p>Penicilina</p>
+                    <p>Informações indisponíveis</p>
                 </div>
 
                 <div class="cartao-clinico">
                     <h3>Hipótese Diagnóstica</h3>
-                    <p>CID-10: I10</p>
-                    <p>Hipertensão essencial (primária)</p>
+                    <p>Informações indisponíveis</p>
+
                 </div>
 
                 <div class="cartao-clinico">
                     <h3>Prescrição Médica</h3>
-                    <p>Losartana 50 mg</p>
-                    <p>Anlodipino 5 mg</p>
+                    <p id="resumo-prescricao">Nenhum medicamento cadastrado.</p>
+
                 </div>
 
                 <div class="cartao-clinico">
                     <h3>Pedidos de Exames</h3>
-                    <p>Hemograma completo</p>
-                    <p>Creatinina</p>
-                    <p>Eletrocardiograma (ECG)</p>
+                    <p>Informações indisponíveis</p>
+
+
                 </div>
 
                 <div class="cartao-clinico cartao-anatomia">

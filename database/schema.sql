@@ -219,6 +219,50 @@ CREATE TABLE `pacientes` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
+-- Table structure for table `prescricao`
+--
+
+DROP TABLE IF EXISTS `prescricao`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `prescricao` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `atendimento_id` int(11) NOT NULL,
+  `orientacoes_paciente` text DEFAULT NULL,
+  `cuidados_recomendacoes` text DEFAULT NULL,
+  `retorno_medico` varchar(100) DEFAULT NULL,
+  `data_registro` datetime DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `atendimento_id` (`atendimento_id`),
+  CONSTRAINT `prescricao_ibfk_1` FOREIGN KEY (`atendimento_id`) REFERENCES `atendimentos` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `prescricao_medicamentos`
+--
+
+DROP TABLE IF EXISTS `prescricao_medicamentos`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `prescricao_medicamentos` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `prescricao_id` int(11) NOT NULL,
+  `nome_medicamento` varchar(200) NOT NULL,
+  `apresentacao` varchar(100) DEFAULT NULL,
+  `concentracao` varchar(100) DEFAULT NULL,
+  `dose` varchar(100) DEFAULT NULL,
+  `via_administracao` varchar(100) DEFAULT NULL,
+  `frequencia` varchar(100) DEFAULT NULL,
+  `duracao` varchar(100) DEFAULT NULL,
+  `quantidade` varchar(100) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `prescricao_id` (`prescricao_id`),
+  CONSTRAINT `prescricao_medicamentos_ibfk_1` FOREIGN KEY (`prescricao_id`) REFERENCES `prescricao` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
 -- Table structure for table `usuarios`
 --
 
@@ -251,4 +295,4 @@ CREATE TABLE `usuarios` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-02 16:28:16
+-- Dump completed on 2026-12-02 17:00:42
