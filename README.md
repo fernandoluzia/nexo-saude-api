@@ -148,3 +148,31 @@ Não utilize informações reais de pacientes.
 Fernando Luzia
 
 GitHub: https://github.com/fernandoluzia
+
+## Cadastro inicial para demonstracao
+
+Apos importar o schema.sql e configurar o arquivo .env,
+execute os comandos abaixo no PowerShell:
+
+```powershell
+$env:NEXO_ADMIN_PASSWORD = Read-Host "Digite uma senha de demonstracao"
+node database/seed.js
+Remove-Item Env:NEXO_ADMIN_PASSWORD
+@'
+
+## Cadastro inicial para demonstracao
+
+Apos importar o schema.sql e configurar o .env,
+execute no PowerShell:
+
+    $env:NEXO_ADMIN_PASSWORD = Read-Host "Digite uma senha de demonstracao"
+    node database/seed.js
+    Remove-Item Env:NEXO_ADMIN_PASSWORD
+
+Email: admin@nexo.example
+Senha: definida durante a execucao.
+Perfil: Administrador.
+
+Utilize somente em um banco novo de demonstracao.
+O script nao altera empresas ja cadastradas.
+
