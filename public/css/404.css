@@ -1,0 +1,177 @@
+﻿* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #FFFFFF;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* CABEÇALHO */
+
+.topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 50px;
+}
+
+.topo h2 {
+    color: #173B57;
+    font-size: 24px;
+    margin: 0;
+}
+
+.topo span {
+    color: #64748B;
+    font-size: 14px;
+}
+
+/* CONTEÚDO PRINCIPAL */
+
+.conteudo-erro {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+/* NÚMERO 404 */
+
+.numero-erro {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.numero-erro span {
+    color: #173B57;
+    font-size: 260px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+/* MÁSCARA CIRÚRGICA */
+
+.mascara {
+    width: 280px;
+    height: auto;
+    overflow: visible;
+}
+
+/* MENSAGEM DE ERRO */
+
+.codigo-erro {
+    color: #64748B;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin: 0 0 15px;
+}
+
+.conteudo-erro h1 {
+    color: #173B57;
+    font-size: 36px;
+    margin: 0 0 15px;
+}
+
+.descricao {
+    color: #64748B;
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0 0 30px;
+}
+
+/* BOTÃO VOLTAR */
+
+.botao-voltar {
+    display: inline-block;
+    padding: 14px 28px;
+    background-color: #173B57;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.botao-voltar:hover {
+    background-color: #28516F;
+}
+
+.botao-voltar:focus-visible {
+    outline: 3px solid #2B8DBD;
+    outline-offset: 4px;
+}
+
+/* RODAPÉ */
+
+.rodape {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    border-top: 1px solid #E2E8F0;
+}
+
+.rodape p {
+    color: #64748B;
+    font-size: 12px;
+    margin: 0;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 700px) {
+
+    .topo {
+        padding: 20px;
+    }
+
+    .topo h2 {
+        font-size: 20px;
+    }
+
+    .numero-erro span {
+        font-size: 120px;
+    }
+
+    .mascara {
+        width: 130px;
+    }
+
+    .conteudo-erro h1 {
+        font-size: 26px;
+    }
+
+    .descricao {
+        font-size: 14px;
+    }
+
+    .rodape {
+        padding: 20px;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .numero-erro span {
+        font-size: 95px;
+    }
+
+    .mascara {
+        width: 105px;
+    }
+
+}

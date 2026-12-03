@@ -13,6 +13,7 @@ const tiposArquivo = {
     '.css': 'text/css; charset=utf-8',
     '.js': 'application/javascript; charset=utf-8',
     '.png': 'image/png',
+    '.webp': 'image/webp',
     '.jpg': 'image/jpeg',
     '.jpeg': 'image/jpeg',
     '.svg': 'image/svg+xml',
@@ -39,7 +40,6 @@ const telas = {
     '/anexos.html': 'anexos.html',
     '/usuarios.html': 'usuarios.html',
     '/cadastro-usuario.html': 'cadastro-usuario.html',
-    '/configuracoes.html': 'configuracoes.html',
     '/cadastro-empresa.html': 'cadastro-empresa.html'
 };
 
@@ -161,3 +161,8 @@ async function servirArquivos(requisicao, resposta) {
 }
 
 module.exports = servirArquivos;
+
+// Verificar se a pagina existe
+module.exports.paginaExiste = function (rota) {
+    return Object.hasOwn(telas, rota);
+};

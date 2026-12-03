@@ -1,4 +1,4 @@
-﻿# NEXO Saúde
+# NEXO Saúde
 
 Sistema de gestão para clínicas e consultórios médicos, desenvolvido como projeto acadêmico.
 
@@ -32,6 +32,11 @@ Facilitar o gerenciamento de pacientes, consultas, atendimentos e prontuários m
 - Evolução clínica
 - Anexos e documentos
 - Controle de acesso por perfil e empresa
+- Inativação de pacientes e profissionais
+- Proteção dos registros vinculados ao histórico clínico
+- Página 404 personalizada
+- Interface responsiva
+- Navegação entre a Home e a tela de login
 
 ## Como executar o projeto
 
@@ -63,6 +68,10 @@ npm ci
 4. O banco utilizado pelo projeto é `nexo_saude`.
 
 O arquivo `schema.sql` contém a estrutura das 14 tabelas, sem os registros cadastrados.
+
+**Atenção:** utilize um banco novo para a importação. Faça um backup antes de importar em um banco existente, pois os dados podem ser apagados.
+
+Para utilizar anexos de até 5 MB, configure o parâmetro max_allowed_packet=16M na seção [mysqld] do arquivo my.ini do MySQL e reinicie o serviço.
 
 ### 5. Configurar as variáveis de ambiente
 
@@ -135,7 +144,7 @@ O sistema possui 14 tabelas:
 
 Em desenvolvimento.
 
-Os módulos principais do prontuário clínico foram implementados. A tela de Configurações e outras melhorias continuam em desenvolvimento.
+Os módulos principais do sistema e do prontuário clínico foram implementados e testados com dados fictícios. A visualização anatômica interativa permanece indisponível.
 
 ## Segurança
 
@@ -149,30 +158,18 @@ Fernando Luzia
 
 GitHub: https://github.com/fernandoluzia
 
-## Cadastro inicial para demonstracao
 
-Apos importar o schema.sql e configurar o arquivo .env,
-execute os comandos abaixo no PowerShell:
+## Cadastro inicial para demonstração
 
-```powershell
-$env:NEXO_ADMIN_PASSWORD = Read-Host "Digite uma senha de demonstracao"
-node database/seed.js
-Remove-Item Env:NEXO_ADMIN_PASSWORD
-@'
+Após importar o schema.sql e configurar o arquivo .env, execute no PowerShell:
 
-## Cadastro inicial para demonstracao
 
-Apos importar o schema.sql e configurar o .env,
-execute no PowerShell:
-
-    $env:NEXO_ADMIN_PASSWORD = Read-Host "Digite uma senha de demonstracao"
+    $env:NEXO_ADMIN_PASSWORD = Read-Host "Digite uma senha de demonstração"
     node database/seed.js
     Remove-Item Env:NEXO_ADMIN_PASSWORD
 
-Email: admin@nexo.example
-Senha: definida durante a execucao.
-Perfil: Administrador.
+- E-mail: admin@nexo.example
+- Senha: definida durante a execução.
+- Perfil: Administrador.
 
-Utilize somente em um banco novo de demonstracao.
-O script nao altera empresas ja cadastradas.
-
+Utilize somente em um banco novo de demonstração. O script não altera empresas já cadastradas.
