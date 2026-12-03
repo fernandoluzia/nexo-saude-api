@@ -1,4 +1,4 @@
-﻿require('dotenv').config();
+require('dotenv').config();
 const http = require('node:http');
 const rotasPacientes = require('./src/routes/pacientes');
 const rotasEmpresas = require('./src/routes/empresas');
@@ -14,6 +14,7 @@ const rotasEvolucao = require('./src/routes/evolucao');
 const rotasAnexos = require('./src/routes/anexos');
 const { rotasLogin, sessoes } = require('./src/routes/login');
 const servirArquivos = require('./src/utils/arquivos');
+const erro404 = require('./src/utils/erro404');
 
 // Verificar sessao
 function verificarSessao(requisicao) {
@@ -68,6 +69,15 @@ const servidor = http.createServer(async (requisicao, resposta) => {
             if (await servirArquivos(requisicao, resposta)) return;
         }
 
+        // Verificar paginas inexistentes
+        if (requisicao.method === 'GET' &&
+            rota.endsWith('.html') &&
+            !servirArquivos.paginaExiste(rota)) {
+
+            await erro404(resposta);
+            return;
+        }
+
         // Proteger o sistema
         const sessao = verificarSessao(requisicao);
 
@@ -111,6 +121,14 @@ const servidor = http.createServer(async (requisicao, resposta) => {
         if (await rotasEvolucao(requisicao, resposta)) return;
         if (await rotasAnexos(requisicao, resposta)) return;
         if (await servirArquivos(requisicao, resposta)) return;
+
+        if (requisicao.method === 'GET' &&
+            (rota.endsWith('.html') ||
+            (requisicao.headers.accept || '').includes('text/html'))) {
+
+            await erro404(resposta);
+            return;
+        }
 
         resposta.writeHead(404, {
             'Content-Type': 'application/json; charset=utf-8'

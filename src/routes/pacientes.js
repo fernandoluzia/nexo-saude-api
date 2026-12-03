@@ -126,7 +126,9 @@ async function rotasPacientes(requisicao, resposta) {
 
     } catch (erro) {
 
-        if (erro.code === 'ER_DUP_ENTRY') {
+        if (erro.code === 'ER_ROW_IS_REFERENCED_2') {
+            responder(resposta, 409, { mensagem: 'Paciente possui registros vinculados. Utilize a opcao de inativar.' });
+        } else if (erro.code === 'ER_DUP_ENTRY') {
             responder(resposta, 409, { mensagem: 'CPF já cadastrado' });
         } else {
             console.error(erro);

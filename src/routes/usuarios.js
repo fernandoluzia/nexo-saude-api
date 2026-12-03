@@ -287,7 +287,9 @@ async function rotasUsuarios(requisicao, resposta) {
 
     } catch (erro) {
 
-        if (erro.code === 'ER_DUP_ENTRY') {
+        if (erro.code === 'ER_ROW_IS_REFERENCED_2') {
+            responder(resposta, 409, { mensagem: 'Usuario possui registros vinculados. Altere o status para Inativo.' });
+        } else if (erro.code === 'ER_DUP_ENTRY') {
 
             responder(resposta, 409, {
                 mensagem: 'CPF ou e-mail já cadastrado.'
